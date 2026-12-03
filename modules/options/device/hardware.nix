@@ -64,7 +64,7 @@ in
     # can be a list instead of an enum but i like using boolians more)
     gpu = {
       type = mkOption {
-        type = nullOr (enum [ "pi" "amd" "intel" "nvidia" "hybrid-nv" "hybrid-amd" ]);
+        type = nullOr (enum [ "pi" "amd" "intel" "nvidia" "hybrid-nv" "hybrid-amd" "hybrid-intel" ]);
         default = null;
         description = ''
           The manifaturer/type of the primary system GPU. Allows the correct GPU

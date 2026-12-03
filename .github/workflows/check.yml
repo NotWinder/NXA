@@ -32,22 +32,48 @@ jobs:
       # building them; the build job below does the slow builds. Not
       # `nix flake check --no-build`: that evaluates with a read-only store,
       # so flake inputs that read their own source (e.g. hyprland) fail on a
-      # fresh runner. IFD is disallowed so an eval-time read of a package
-      # fails here every time, not only when the cache is cold. Same as
-      # `just check-eval`.
+      # fresh runner. Some configured packages require IFD, so this matches
+      # the normal Nix evaluation policy used by `just check-eval`.
       - name: Evaluate hosts
         run: |
-          nix eval --json --option allow-import-from-derivation false .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'
-          nix eval --raw --option allow-import-from-derivation false .#devShells.x86_64-linux.default.drvPath
-          nix eval --raw --option allow-import-from-derivation false .#formatter.x86_64-linux.drvPath
-          nix eval --json --option allow-import-from-derivation false .#colmenaHive.deploymentConfig --apply 'builtins.mapAttrs (_: d: d.targetHost)'
+          nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'
+          nix eval --raw .#devShells.x86_64-linux.default.drvPath
+          nix eval --raw .#formatter.x86_64-linux.drvPath
+          nix eval --json .#colmenaHive.deploymentConfig --apply 'builtins.mapAttrs (_: d: d.targetHost)'
 
       - name: List hosts
         id: hosts
         run: echo "hosts=$(nix eval --json .#nixosConfigurations --apply builtins.attrNames)" >> "$GITHUB_OUTPUT"
 
-  # Full system builds are slow, so they run on main and on demand only;
-  # pull requests get the evaluation above.
+  # Build a representative server closure on pull requests. Full matrix builds
+  # remain restricted to main and manual runs because desktop closures are slow.
+  build-pr:
+    name: Build lorian (PR)
+    needs: eval
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+
+      - uses: actions/checkout@v7
+
+      - uses: DeterminateSystems/nix-installer-action@v23
+        with:
+          determinate: false
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          extra-conf: |
+            extra-substituters = https://nix-community.cachix.org https://hyprland.cachix.org https://nixpkgs-unfree.cachix.org
+            extra-trusted-public-keys = nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs= hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc= nixpkgs-unfree.cachix.org-1:hqvoInulhbV4nJ9yJOEr+4wxhDV4xq2d1DK7S6Nj6rs=
+
+      - uses: DeterminateSystems/magic-nix-cache-action@v15
+
+      - name: Build lorian
+        run: nix build --print-build-logs .#checks.x86_64-linux.lorian
+
+  # Full system builds are slow, so they run on main and on demand only.
   build:
     name: Build ${{ matrix.host }}
     needs: eval

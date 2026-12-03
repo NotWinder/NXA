@@ -19,7 +19,7 @@ in
       kernelModules = [ "amdgpu" ]; # if loading somehow fails during initrd but the boot continues, try again later
     };
 
-    environment.systemPackages = [ pkgs.nvtopPackages.amd ];
+    environment.systemPackages = [ pkgs.nvtop ];
 
     # enables AMDVLK & OpenCL support
     hardware.graphics = {

@@ -1,10 +1,11 @@
-{
-  config,
-  osConfig,
-  ...
-}: let
+{ config
+, osConfig
+, ...
+}:
+let
   sys = osConfig.custom.system;
-in {
+in
+{
   config = {
     programs.ssh = {
       enable = true;

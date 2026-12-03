@@ -39,7 +39,7 @@ in
       ];
     };
 
-    environment.variables = mkIf (config.hardware.graphics.enable && dev.gpu != "hybrid-nv") {
+    environment.variables = mkIf (config.hardware.graphics.enable && dev.gpu.type != "hybrid-nv") {
       VDPAU_DRIVER = "va_gl";
     };
   };

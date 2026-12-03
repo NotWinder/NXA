@@ -4,15 +4,13 @@ NixOS flake configuration managing 8 hosts, inspired by [NotAShelf's nyx](https:
 
 ## Hosts
 
-| Host | Type | CPU | GPU | Role | Notes |
-|------|------|-----|-----|------|-------|
-| amadeus | desktop | Intel | Nvidia | graphical + workstation | |
-| brau1589 | desktop | AMD | Nvidia | graphical + workstation | ZFS, gaming, [specs](#brau1589-specs) |
-| cipher | desktop | Intel | — | graphical + workstation | gaming, arr-stack |
-| heu | desktop | AMD | Intel | graphical + workstation | |
-| magi | desktop | Intel | AMD | graphical + workstation | |
-| salieri | desktop | AMD | AMD | graphical + workstation | |
-| wired | desktop | Intel | Intel | graphical + workstation | btrfs |
+The authoritative host inventory, roles, selected Home Manager aspects, and
+features are declared in [`hosts/default.nix`](hosts/default.nix). Discover the
+current set of buildable hosts with:
+
+```bash
+nix eval --json .#nixosConfigurations --apply builtins.attrNames
+```
 
 ### brau1589 specs
 

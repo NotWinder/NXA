@@ -12,12 +12,12 @@ in
 {
   config = mkIf (elem dev.gpu.type [ "nvidia" "hybrid-nv" ]) {
     nixpkgs.config.allowUnfree = true;
-    services.xserver.videoDrivers = [ "nvidia" "amdgpu" ];
+    services.xserver.videoDrivers = if dev.gpu.nvidia.isHybrid then [ "nvidia" "amdgpu" ] else [ "nvidia" ];
 
     environment = {
       variables = { };
       systemPackages = with pkgs; [
-        nvtopPackages.full
+        nvtop
         libgbm
         mesa-demos
         # vulkan

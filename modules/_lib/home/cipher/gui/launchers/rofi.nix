@@ -16,7 +16,7 @@ in
           pkgs.rofi-emoji
         ];
       };
-      extraConfig = {
+      settings = {
         modi = "drun,filebrowser,emoji";
         drun-display-format = " {name} ";
         sidebar-mode = true;
