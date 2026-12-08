@@ -17,6 +17,118 @@ in
           identityFile = "${sys.homePath}/.ssh/id_ed25519";
           identitiesOnly = true;
         };
+
+        # Canonical aliases for the managed hosts in nixos-anywhere.
+        artifacts-01 = {
+          hostname = "10.10.1.71";
+          user = "artifacts";
+        };
+        builder = {
+          hostname = "10.10.1.70";
+          user = "builder";
+        };
+        clickhouse-01 = {
+          hostname = "10.10.1.29";
+          user = "clickhouse-admin";
+        };
+        cp-01 = {
+          hostname = "10.10.1.100";
+          user = "cp-01";
+        };
+        cp-02 = {
+          hostname = "10.10.1.101";
+          user = "cp-02";
+        };
+        cp-03 = {
+          hostname = "10.10.1.102";
+          user = "cp-03";
+        };
+        database-01 = {
+          hostname = "10.10.1.31";
+          user = "database";
+        };
+        dns01 = {
+          hostname = "10.10.1.60";
+          user = "dns";
+        };
+        dns02 = {
+          hostname = "10.10.1.54";
+          user = "dns";
+        };
+        edge-01 = {
+          hostname = "10.10.1.58";
+          user = "edge";
+        };
+        edge-02 = {
+          hostname = "10.10.1.59";
+          user = "edge";
+        };
+        gitlab-01 = {
+          hostname = "10.10.1.106";
+          user = "gitlab";
+          port = 2222;
+        };
+        lb01 = {
+          hostname = "10.10.1.111";
+          user = "lb";
+        };
+        lb02 = {
+          hostname = "10.10.1.112";
+          user = "lb";
+        };
+        legacy-apps-01 = {
+          hostname = "10.10.1.80";
+          user = "legacy";
+        };
+        legacy-db-01 = {
+          hostname = "10.10.1.81";
+          user = "legacydb";
+        };
+        netbird = {
+          hostname = "10.10.1.73";
+          user = "netbird";
+        };
+        proxy = {
+          hostname = "10.10.1.69";
+          user = "proxy";
+        };
+        starbot-db-01 = {
+          hostname = "10.10.1.42";
+          user = "starbotdb";
+        };
+        vault-01 = {
+          hostname = "10.10.1.72";
+          user = "vault-admin";
+        };
+        worker-01 = {
+          hostname = "10.10.1.103";
+          user = "worker-01";
+        };
+        worker-02 = {
+          hostname = "10.10.1.104";
+          user = "worker-02";
+        };
+        worker-03 = {
+          hostname = "10.10.1.105";
+          user = "worker-03";
+        };
+        worker-04 = {
+          hostname = "10.10.1.108";
+          user = "worker-04";
+        };
+        worker-05 = {
+          hostname = "10.10.1.109";
+          user = "worker-05";
+        };
+        worker-06 = {
+          hostname = "10.10.2.106";
+          user = "worker-06";
+        };
+        worker-07 = {
+          hostname = "10.10.2.107";
+          user = "worker-07";
+        };
+
         comp-traefik1 = {
           hostname = "10.10.1.58";
           user = "traefik";
