@@ -9,6 +9,12 @@
         jellyfin.enable = true;
         prowlarr.enable = true;
         sonarr.enable = true;
+        # This host keeps its media library under /media (sonarr's root
+        # folder is /media/shows) and qBittorrent saves downloads to
+        # ~/Downloads; the containers need those paths at the same location
+        # (see docs/media-containers.md).
+        jellyfin.mounts = [ "/media" ];
+        sonarr.mounts = [ "/media" "/home/winder/Downloads" ];
         networking.wireguard.enable = true;
       };
 

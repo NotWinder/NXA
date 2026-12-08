@@ -11,6 +11,8 @@
 
     fs.zfs.enable = true;
 
-    virtualisation.docker.enable = false;
+    # The media stack (jellyfin/sonarr/radarr/prowlarr) runs as Docker
+    # containers; see docs/media-containers.md.
+    virtualisation.docker.enable = true;
   };
 }

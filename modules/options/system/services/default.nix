@@ -67,6 +67,15 @@ in
       jellyfin = {
         enable = mkEnableOption "Jellyfin media service";
 
+        # Host paths bind-mounted into the container at the same path, so
+        # paths configured inside the app (library roots, download folders)
+        # keep working. Override per host when the library lives elsewhere.
+        mounts = mkOption {
+          type = types.listOf types.str;
+          default = [ "/mnt/media" ];
+          description = "Host paths mounted into the container at the same path";
+        };
+
         settings = {
           host = mkOption {
             type = types.str;
@@ -101,6 +110,13 @@ in
       sonarr = {
         enable = mkEnableOption "Sonarr media service";
 
+        # See the jellyfin.mounts explanation.
+        mounts = mkOption {
+          type = types.listOf types.str;
+          default = [ "/mnt/media" ];
+          description = "Host paths mounted into the container at the same path";
+        };
+
         settings = {
           host = mkOption {
             type = types.str;
@@ -117,6 +133,13 @@ in
 
       radarr = {
         enable = mkEnableOption "Radarr media service";
+
+        # See the jellyfin.mounts explanation.
+        mounts = mkOption {
+          type = types.listOf types.str;
+          default = [ "/mnt/media" ];
+          description = "Host paths mounted into the container at the same path";
+        };
 
         settings = {
           host = mkOption {
