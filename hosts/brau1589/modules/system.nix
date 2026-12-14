@@ -19,7 +19,9 @@
       };
 
       networking.tailscale = {
-        enable = true;
+        # Tailnet RETIRED ~2026-11-26 (owner) — netbird is the access path;
+        # the client was sitting stopped anyway. Disabled 2026-12-14.
+        enable = false;
         isClient = true;
       };
 
