@@ -1,5 +1,12 @@
-{ pkgs, ... }: {
-  config = {
+{ config, pkgs, lib, ... }:
+let
+  inherit (lib) mkIf;
+in
+{
+  # asusd (ASUS ROG daemon): gated behind custom.device.asus.enable because
+  # it used to run unconditionally on every host, including headless servers
+  # (code review P1.7). Only enable on actual ASUS hardware.
+  config = mkIf config.custom.device.asus.enable {
     #systemd.services.supergfxd.path = [pkgs.pciutils];
 
     services = {

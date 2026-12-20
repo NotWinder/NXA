@@ -7,14 +7,15 @@
     # tl;dr: upgrade manually, review changelogs.
     autoUpgrade.enable = false;
 
-    # Globally declare the configurationRevision from shortRev if the git tree is clean,
-    # or from dirtyShortRev if it is dirty. This is useful for tracking the current
-    # configuration revision in the system profile.
+    # Record the flake revision in the system profile. Nix sets shortRev on a
+    # clean tree and dirtyShortRev ("<rev>-dirty") on a dirty one, so the
+    # recorded revision always states its own cleanliness (code review P1.10).
     configurationRevision = self.shortRev or self.dirtyShortRev;
   };
 
-  # Preserve the flake that built the active system revision in /etc
-  # for easier rollbacks with nixos-enter in case we contain changes
-  # that are not yet staged.
-  environment.etc."nyx".source = self;
+  # NOTE: environment.etc."nyx".source = self was removed (code review
+  # P1.10): it copied the entire flake worktree — including uncommitted
+  # changes — into the nix store and /etc on every rebuild, and nothing in
+  # the repo consumed it. For manual rollbacks, rebuild from any checkout of
+  # the repo instead.
 }

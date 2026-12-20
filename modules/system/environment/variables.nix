@@ -13,8 +13,6 @@ in
 {
   # Variables that I want to set globally on all systems
   environment.variables = {
-    SSH_AUTH_SOCK = "/run/user/\${UID}/keyring/ssh";
-
     # editors
     EDITOR = "nvim";
     VISUAL = "nvim";
@@ -32,4 +30,17 @@ in
       "--no-init" # Keep content after quit.
     ]);
   };
+
+  # SSH_AUTH_SOCK used to live in environment.variables, but those values are
+  # shell-quoted on output, so "${UID}" was emitted literally and never
+  # expanded (code review P1.4). A profile.d snippet is sourced by login
+  # shells and expands $UID at runtime; it only points at the socket when one
+  # actually exists, so ssh falls back to its normal identity files otherwise.
+  # Note: fish does not read /etc/profile; add an equivalent snippet there if
+  # fish sessions need it.
+  environment.etc."profile.d/ssh-auth-sock.sh".text = ''
+    if [ -S "/run/user/$(id -u)/keyring/ssh" ]; then
+      export SSH_AUTH_SOCK="/run/user/$(id -u)/keyring/ssh"
+    fi
+  '';
 }

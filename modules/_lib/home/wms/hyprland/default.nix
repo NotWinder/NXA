@@ -41,5 +41,16 @@ in
         ];
       };
     };
+
+    # The source= entries above reference files that may be generated at
+    # runtime (nwg-displays writes monitors.conf). Create them empty when
+    # missing so Hyprland doesn't complain on fresh installs; never touch
+    # existing files (code review P1.2).
+    home.activation.hyprlandOptionalConfigFiles =
+      lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        mkdir -p "${config.xdg.configHome}/hypr"
+        [ -e "${config.xdg.configHome}/hypr/monitors.conf" ] || : > "${config.xdg.configHome}/hypr/monitors.conf"
+        [ -e "${config.xdg.configHome}/hypr/workspaces.conf" ] || : > "${config.xdg.configHome}/hypr/workspaces.conf"
+      '';
   };
 }

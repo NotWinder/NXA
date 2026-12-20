@@ -4,11 +4,13 @@ let
   inherit (lib) mkIf;
   inherit (osConfig) custom;
 
-  env = custom.usrEnv;
-  prg = env.programs;
+  prg = custom.usrEnv.programs;
 in
 {
-  config = mkIf (elem "rofi" prg.launchers && env.desktop != "none") {
+  # Gated on the launchers list only: the old `desktop != "none"` condition
+  # left hosts without a rofi install even though their WM binds spawn rofi
+  # (code review P1.6).
+  config = mkIf (elem "rofi" prg.launchers) {
     programs.rofi = {
       enable = true;
       package = pkgs.rofi.override {

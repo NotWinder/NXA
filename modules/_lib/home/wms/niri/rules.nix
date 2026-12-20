@@ -13,7 +13,11 @@ in
         {
           matches = [
             {
-              app-id = ''r#"^firefox$"# title="^Picture-in-Picture$"'';
+              # Plain strings: niri-flake's KDL serializer escapes strings
+              # verbatim, so the old KDL-style r#"..."# quoting produced a
+              # literal pattern that never matched (code review P1.3).
+              app-id = "^firefox$";
+              title = "^Picture-in-Picture$";
             }
           ];
           open-floating = true;
@@ -34,9 +38,9 @@ in
         }
         {
           matches = [
-            { app-id = ''r#"^org\.keepassxc\.KeePassXC$"#''; }
+            { app-id = ''^org\.keepassxc\.KeePassXC$''; }
 
-            { app-id = ''r#"^org\.gnome\.World\.Secrets$"#''; }
+            { app-id = ''^org\.gnome\.World\.Secrets$''; }
           ];
           block-out-from = "screen-capture";
         }

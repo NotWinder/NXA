@@ -7,10 +7,13 @@ let
   inherit (lib) mkIf;
   inherit (config) custom;
 
-  prg = custom.usrEnv.programs;
+  # GUI file manager: desktops/laptops only, not servers (code review P1.7).
+  # Mirrors the acceptedTypes gate in flatpak.nix/java.nix.
+  type = custom.device.type;
+  acceptedTypes = [ "desktop" "laptop" ];
 in
 {
-  config = mkIf prg.gui.enable {
+  config = mkIf (builtins.elem type acceptedTypes) {
     programs.thunar = {
       enable = true;
       plugins = with pkgs; [

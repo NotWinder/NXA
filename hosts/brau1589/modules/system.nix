@@ -88,6 +88,10 @@
     sops.secrets.vaultwarden_server_key = { };
 
     networking = {
+      # Deliberate: a coredns Docker container on this host listens on
+      # 127.0.0.1:53 and decides the upstream resolver, which makes switching
+      # upstreams quick. networkmanager.dns = "none" keeps NetworkManager
+      # from overriding it (code review P1.9 — keep as-is).
       networkmanager.dns = "none";
       nameservers = [ "127.0.0.1" ];
     };

@@ -85,6 +85,10 @@ in
           "btrfs"
           "sd_mod"
           "dm_mod"
+        ] ++ optionals config.custom.device.hasTPM [
+          # Only load TPM in the initrd when the host actually has one;
+          # boot/module.nix blacklists tpm* modules otherwise, so force-loading
+          # it unconditionally contradicted that (code review P1.11).
           "tpm"
         ];
 
@@ -146,8 +150,12 @@ in
 
         # disable displaying of the built-in Linux logo
         "logo.nologo"
-
-        #"video=HDMI-A-1:1600x900@60"
+      ])
+      ++ (optionals sys.video.enable [
+        # Console framebuffer mode. NOTE: hardcoded connector/mode for every
+        # display host — should eventually derive from custom.device.monitors
+        # (code review P1.7); gated on video.enable so headless servers no
+        # longer get it.
         "video=HDMI-A-1:1600x900@59"
       ])
       ++ (optionals sys.boot.silentBoot [

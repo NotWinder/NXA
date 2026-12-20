@@ -1,4 +1,4 @@
-{ pkgs, inputs', ... }: {
+{ pkgs, lib, inputs', config, ... }: {
   # khal's sphinx man builder produces no output on current nixpkgs, which
   # fails the build ("failed to produce output path for output 'man'").
   nixpkgs.overlays = [
@@ -13,6 +13,11 @@
     ansible
     cachix
     colmena
+    tmux
+    vpnc
+  ] ++ lib.optionals config.custom.profiles.workstation.enable [
+    # AI tooling + MCP servers: workstations only. Headless/server hosts
+    # (lorian) don't get them (code review P1.7).
     opencode
     opencode-desktop
     claude-code
@@ -20,8 +25,6 @@
     inputs'.claude-desktop-nix.packages.default
     chatgpt
     graphify
-    tmux
-    vpnc
 
     # opencode MCP servers
     mcp-server-filesystem

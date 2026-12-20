@@ -17,16 +17,14 @@ in
         sh = spawn "sh" "-c";
       in
       {
-        "Mod+Q".action = spawn "alacritty";
+        "Mod+Q".action = spawn "${prg.default.terminal}";
 
         "Mod+E".action = spawn "dolphin";
         "Mod+G".action = spawn "${prg.default.browser}";
-        "Super+Alt+L".action = spawn "swaylock";
-
-        "Super+Alt+S" = {
-          allow-when-locked = true;
-          action = sh "pkill orca || exec orca";
-        };
+        # Removed dead binds (code review P1.6): Super+Alt+L spawned
+        # swaylock (only configured in the unused sway tree) and Super+Alt+S
+        # spawned orca (installed nowhere). Re-add with a configured locker
+        # (e.g. the hyprlock aspect) if screen locking is wanted.
 
         "XF86AudioRaiseVolume" = {
           allow-when-locked = true;

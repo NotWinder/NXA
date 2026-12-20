@@ -10,8 +10,11 @@ in
 {
   options.custom.device = {
     type = mkOption {
-      type = enum [ "laptop" "desktop" "server" "hybrid" "lite" "vm" ];
-      default = "";
+      # nullOr so the "missing device type" assertion below can actually fire:
+      # the old default "" was not in the enum and the assertion checked
+      # `!= null`, so it never triggered (code review P1.11).
+      type = nullOr (enum [ "laptop" "desktop" "server" "hybrid" "lite" "vm" ]);
+      default = null;
       description = ''
         The type/purpose of the device that will be used within the rest of the configuration.
           - laptop: portable devices with batter optimizations
@@ -96,6 +99,12 @@ in
           but it currently works.
         :::
       '';
+    };
+
+    asus = {
+      # ASUS ROG daemon (asusd): only enable on actual ASUS hardware; the
+      # module is gated on this (it used to run on every host).
+      enable = mkEnableOption "the ASUS ROG daemon (asusd)";
     };
   };
 

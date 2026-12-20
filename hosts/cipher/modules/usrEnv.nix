@@ -12,6 +12,7 @@
           command = "niri-session";
         };
       };
+      usrEnv.programs.gaming.mangohud.enable = false; # see brau1589 (code review P1.5)
     };
   };
 }
