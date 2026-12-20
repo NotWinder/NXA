@@ -19,7 +19,7 @@
     };
 
     dms = {
-      url = "github:AvengeMedia/DankMaterialShell/stable";
+      url = "github:duxlabs-dev/dux-shell/stable";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -101,11 +101,6 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-
-    deepseek-harness = {
-      url = "github:Moraxyc/deepseek-harness.nix/1c070a9dbd930671ca0fa6a2a285d3b6cda6a15b";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
   };
 
   outputs = inputs @ { flake-parts, ... }:
@@ -120,8 +115,9 @@
         # virt/profiles wrap these trees). Role and host aspect files at the
         # top level of `modules/{roles,hosts}/` auto-load; `modules/_lib/` is
         # skipped by import-tree's `/_` convention.
-        (((inputs.import-tree).filter (path:
-          builtins.match ".*/(options|system|hardware|nix|virt|profiles)/.*" path == null)
+        ((
+          (inputs.import-tree).filter (path:
+            builtins.match ".*/(options|system|hardware|nix|virt|profiles)/.*" path == null)
         )
           ./modules)
         # Declares options.flake.modules (the aspect registry). Lives in
