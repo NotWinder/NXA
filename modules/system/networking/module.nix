@@ -21,6 +21,10 @@
       ];
     };
     hostId = builtins.substring 0 8 (builtins.hashString "md5" config.networking.hostName);
+    # Deliberately disabled fleet-wide: the firewall interfered with sing-box
+    # connections, so it was turned off globally. Accepted risk until the
+    # sing-box interaction is investigated and the firewall can be re-enabled
+    # (see docs/code-review-2026-12-21.md, P0.3).
     firewall.enable = false;
   };
 

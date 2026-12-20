@@ -10,7 +10,11 @@ let
 in
 {
   config = mkIf sys.enable {
-    custom.system.boot.extraKernelParams = [ "btusb" ];
+    # btusb is a kernel module, not a kernel parameter: the old
+    # custom.system.boot.extraKernelParams entry was written to an option
+    # nothing consumes (and "btusb" isn't valid param syntax anyway) — load
+    # the module directly (code review P1.11).
+    boot.kernelModules = [ "btusb" ];
 
     hardware.bluetooth = {
       enable = true;
@@ -19,7 +23,9 @@ in
       disabledPlugins = [ "sap" ];
       settings = {
         General = {
-          JustWorksRepairing = "always";
+          # "always" accepts re-pairing without user confirmation (MITM
+          # vector); require confirmation instead.
+          JustWorksRepairing = "confirm";
           MultiProfile = "multiple";
           Experimental = true;
           UserspaceHID = true;

@@ -52,7 +52,7 @@ in
     boot.kernelModules = [ "vfio-pci" ];
 
     # Trust bridge network interface(s)
-    networking.firewall.trustedInterfaces = [ "virbr0" "br0" ];
+    networking.firewall.trustedInterfaces = [ "virbr0" ];
 
     # For passthrough with VFI
     services.udev.extraRules = ''

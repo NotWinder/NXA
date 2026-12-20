@@ -42,5 +42,13 @@ in
 
       services.media.mpd.enable = mkDefault true;
     };
+
+    # MusicBrainz credentials for beets, owned by the main user so the
+    # home-manager activation can merge them into the beets config
+    # (see modules/_lib/home/cipher/cli/media/beets.nix).
+    sops.secrets = mkIf config.custom.usrEnv.programs.media.beets.enable {
+      musicbrainz_user = { owner = config.custom.system.mainUser; };
+      musicbrainz_pass = { owner = config.custom.system.mainUser; };
+    };
   };
 }

@@ -11,6 +11,16 @@ let
 in
 {
   users.groups.media = { };
+
+  # sops-managed password hash for the main user (secrets/secrets.yaml).
+  # With the default `users.mutableUsers = true` it is applied when the user
+  # is first created; existing users keep whatever password they set. Rotate
+  # by updating the secret and rebuilding. `neededForUsers` places it in the
+  # initrd so fresh installs can create the user with a password.
+  sops.secrets.main_user_password_hash = {
+    neededForUsers = true;
+  };
+
   users.users.${sys.mainUser} = {
     isNormalUser = true;
 
@@ -20,10 +30,7 @@ in
 
     shell = sys.defaultUserShell;
 
-    # Should be generated manually. See option documentation
-    # for tips on generating it. For security purposes, it's
-    # a good idea to use a non-default hash.
-    initialHashedPassword = "$y$j9T$7H7kkKRmdM5yfcD4gg95a0$hKdDMx96CcOUU3cDYwz02rII48G6RHloZSngWJGfuh5";
+    hashedPasswordFile = config.sops.secrets.main_user_password_hash.path;
     extraGroups =
       [
         "wheel"
