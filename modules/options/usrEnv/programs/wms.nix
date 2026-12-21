@@ -8,10 +8,6 @@ in
   # homeManager-class aspects must not declare NixOS options. The NixOS-side
   # wms configuration that reacts to these lives in the system tree instead.
   options.custom.programs = {
-    sway = {
-      enable = mkEnableOption "sway window manager";
-    };
-
     niri = {
       enable = mkEnableOption "Enable Niri as a window manager";
     };

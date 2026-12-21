@@ -55,7 +55,6 @@
         self.modules.homeManager.hyprpaper
         self.modules.homeManager.hyprland
         self.modules.homeManager.niri
-        self.modules.homeManager.sway
         ./_lib/home/cipher/gui
       ];
     };
@@ -69,10 +68,6 @@
 
     niri = {
       imports = [ ./_lib/home/wms/niri ];
-    };
-
-    sway = {
-      imports = [ ./_lib/home/wms/sway ];
     };
 
     misc = {

@@ -12,7 +12,7 @@ in
 {
   options.custom.usrEnv = {
     desktop = mkOption {
-      type = enum [ "none" "Hyprland" "sway" "niri" "plasma" ];
+      type = enum [ "none" "Hyprland" "niri" "plasma" ];
       default = "none";
       description = ''
         The desktop environment to be used.

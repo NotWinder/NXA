@@ -61,7 +61,7 @@ in
     };
 
     screenlock = mkOption {
-      type = enum [ "none" "hyprlock" "swaylock" ];
+      type = enum [ "none" "hyprlock" ];
       default = "none";
       description = ''
         The Screenlocker to be Installed.
@@ -77,7 +77,7 @@ in
     };
 
     wallpapers = mkOption {
-      type = listOf (enum [ "none" "hyprpaper" "swaybg" "swww" ]);
+      type = listOf (enum [ "none" "hyprpaper" "swww" ]);
       default = [ "none" ];
       description = ''
         The List of Wallpaper Setting Applications to be Installed.
