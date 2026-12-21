@@ -1,6 +1,7 @@
 { lib
 , pkgs
-, ... }:
+, ...
+}:
 let
   inherit (lib) mkEnableOption mkOption mkPackageOption types;
 in

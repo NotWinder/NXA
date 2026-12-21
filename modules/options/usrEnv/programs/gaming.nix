@@ -18,8 +18,6 @@ in
       the option to disable them explicitly.
     '';
 
-    chess.enable = mkEnableOption "Chess programs and engines";
-    emulation.enable = mkEnableOption "programs required to emulate other platforms" // { default = prg.gaming.enable; };
     gamemode.enable = mkEnableOption "Feral-Interactive's Gamemode with userspace optimizations" // { default = prg.gaming.enable; };
     gamescope.enable = mkEnableOption "Gamescope compositing manager" // { default = prg.gaming.enable; };
     mangohud.enable = mkEnableOption "MangoHud overlay" // { default = prg.gaming.enable; };

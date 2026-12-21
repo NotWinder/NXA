@@ -32,7 +32,9 @@ in
         # xdg-desktop-portal-gtk. This gives us a somewhat consistent
         # file picker, and fixes issues with some Flatpak apps that
         # use GTK backend(s).
-        #GTK_USE_PORTAL = toString (lib.boolToNum cfg.gtk.usePortal);
+
+        # The GTK_USE_PORTAL export was removed with the dead
+        # custom.style.gtk.usePortal option (code review P3).
       };
     };
 

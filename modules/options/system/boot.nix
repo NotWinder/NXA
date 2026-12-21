@@ -48,12 +48,6 @@ in
       description = "Extra modprobe config that will be passed to system modprobe config.";
     };
 
-    extraKernelParams = mkOption {
-      type = with types; listOf str;
-      default = [ ];
-      description = "Extra kernel parameters to be added to the kernel command line.";
-    };
-
     extraModulePackages = mkOption {
       type = with types; listOf package;
       default = [ ];

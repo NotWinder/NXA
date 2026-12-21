@@ -15,7 +15,6 @@ in
   # in some cases.
   options.custom.style.gtk = {
     enable = mkEnableOption "GTK theming options";
-    usePortal = mkEnableOption "native desktop portal use for filepickers [xdg-desktop-portal-gtk]";
 
     theme = {
       name = mkOption {

@@ -45,11 +45,5 @@ in
         description = "The size of the cursor";
       };
     };
-
-    wallpapers = mkOption {
-      type = either str (listOf str);
-      default = [ ];
-      description = "Wallpaper or wallpapers to use";
-    };
   };
 }

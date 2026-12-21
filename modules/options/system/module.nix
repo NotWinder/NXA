@@ -105,11 +105,6 @@ in
     # you might need to add more drivers to the printing module for your printer to work
     printing = {
       enable = mkEnableOption "printing";
-      extraDrivers = mkOption {
-        type = listOf str;
-        default = [ ];
-        description = "A list of extra drivers to enable for printing";
-      };
     };
   };
 }

@@ -1,7 +1,7 @@
 { lib, ... }:
 let
   inherit (lib) mkOption mkEnableOption;
-  inherit (lib.types) str enum listOf;
+  inherit (lib.types) enum listOf;
 in
 {
   imports = [
@@ -23,25 +23,7 @@ in
     cli = {
       enable = mkEnableOption "CLI package sets" // { default = true; };
 
-      adb.enable = mkEnableOption "Android Debug Bridge ";
-    };
-
-    editors = mkOption {
-      type = listOf (enum [ "none" "helix" "neovim" ]);
-      default = [ "none" ];
-      description = ''
-        The List of Text Editors to be Installed.
-      '';
-    };
-
-    git = {
-      enable = mkEnableOption "git versions control" // { default = true; };
-
-      signingKey = mkOption {
-        type = str;
-        default = "";
-        description = "The default gpg key used for signing commits";
-      };
+      adb.enable = mkEnableOption "Android Debug Bridge";
     };
 
     gui = {
@@ -91,24 +73,9 @@ in
         default = "kitty";
       };
 
-      fileManager = mkOption {
-        type = enum [ "dolphin" "nemo" "thunar" ];
-        default = "dolphin";
-      };
-
       browser = mkOption {
         type = enum [ "brave" "chromium" "floorp" "librewolf" "zen-beta" ];
         default = "chromium";
-      };
-
-      editor = mkOption {
-        type = enum [ "emacs" "helix" "neovim" ];
-        default = "neovim";
-      };
-
-      launcher = mkOption {
-        type = enum [ "anyrun" "rofi" "wofi" ];
-        default = "rofi";
       };
     };
   };
