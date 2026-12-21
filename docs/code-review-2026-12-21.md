@@ -88,7 +88,9 @@ passes `osConfig` correctly, and all 15 flake inputs are consumed.
 
 ---
 
-## 5. P3 — Dead code inventory
+## 5. P3 — Dead code inventory — ✅ COMPLETE 2026-12-21 (5 commits)
+
+Purged as listed, except: `nftables.enable` kept (deferred firewall work, P2.2), `usrEnv.desktop`/`device.monitors`/`screenlock` kept for the P4 WM-selection consolidation, `virtualisation.enable` now consumed (k8s gate, P1). New finding during the purge: **`syncthing` was listed as dead but is actually enabled unconditionally** by `modules/system/services/syncthing.nix` on every host (no config, no host asked for it) — left running, flagged for the owner.
 
 | Area | Items |
 |---|---|
@@ -133,7 +135,7 @@ passes `osConfig` correctly, and all 15 flake inputs are consumed.
 - **Phase 0 (P0 security)** — ✅ COMPLETE 2026-12-21 (see status table in §2; committed + pushed).
 - **Phase 1 (quick wins)** — ✅ COMPLETE 2026-12-21 (§3 all items resolved; sing-box deferred by owner; committed + pushed).
 - **Phase 2 (security posture)** — IN PROGRESS 2026-12-21; see §9.
-- **Phase 3 (dead code purge)**: rest of §5 — one PR per tree.
+- **Phase 3 (dead code purge)** — ✅ COMPLETE 2026-12-21 (5 commits; see §5 for the syncthing exception + kept-for-P4 items).
 - **Phase 4 (structural)**: §6 items 2-8 (item 9 partially done: lorian trimmed in Phase 1; graphical-role virt defaults remain for Phase 2).
 - **Phase 5 (tooling/docs)**: CI additions + doc pass.
 
