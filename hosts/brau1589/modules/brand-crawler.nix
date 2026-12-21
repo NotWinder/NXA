@@ -18,24 +18,8 @@
     };
   };
 
-  systemd.services.brand-crawler-stack = {
-    # Disabled: production operator moved to comp-jarvis; brau1589 is dev/verification only.
-    enable = false;
-    description = "Brand crawler always-on services (operator API + bot)";
-    wants = [ "network-online.target" ];
-    after = [ "network-online.target" "docker.service" ];
-    serviceConfig = {
-      Type = "oneshot";
-      WorkingDirectory = "/opt/brand-crawler";
-      ExecStart = "/opt/brand-crawler/deploy/run-crawler.sh up -d api bot";
-      TimeoutStartSec = 120;
-      TimeoutStopSec = 60;
-      StandardOutput = "journal";
-      StandardError = "journal";
-    };
-    wantedBy = [ ];
-  };
-
+  # The brand-crawler-stack unit (always-on api/bot) was removed 2026-12-21:
+  # production moved to comp-jarvis; brau1589 stays dev/verification only.
   systemd.paths.brand-crawler-manual = {
     description = "Trigger the brand crawler when a manual run is requested";
     pathConfig = {

@@ -112,9 +112,9 @@
         # flake-parts module space (the `flake.modules.nixos.<name>` registry).
         # The legacy NixOS module trees are excluded here: they are consumed by
         # hosts via the registry's coarse aspects (base/system/hardware/nix/
-        # virt/profiles wrap these trees). Role and host aspect files at the
-        # top level of `modules/{roles,hosts}/` auto-load; `modules/_lib/` is
-        # skipped by import-tree's `/_` convention.
+        # virt/profiles wrap these trees). Role aspect files at the top level
+        # of `modules/roles/` auto-load; `modules/_lib/` is skipped by
+        # import-tree's `/_` convention.
         ((
           (inputs.import-tree).filter (path:
             builtins.match ".*/(options|system|hardware|nix|virt|profiles)/.*" path == null)

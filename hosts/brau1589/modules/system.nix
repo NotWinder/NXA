@@ -22,13 +22,6 @@
         networking.wireguard.enable = true;
       };
 
-      networking.tailscale = {
-        # Tailnet RETIRED ~2026-11-26 (owner) — netbird is the access path;
-        # the client was sitting stopped anyway. Disabled 2026-12-14.
-        enable = false;
-        isClient = true;
-      };
-
       networking.netbird.enable = true;
 
       # Newer amdgpu/NVIDIA-open fixes and NTSYNC for Proton; this host has
@@ -84,12 +77,6 @@
       Restart = "on-failure";
       RestartSec = 5;
     };
-
-    security.pki.certificates = [
-      (builtins.readFile ../certs/ca.pem)
-    ];
-
-    sops.secrets.vaultwarden_server_key = { };
 
     networking = {
       # Deliberate: a coredns Docker container on this host listens on
