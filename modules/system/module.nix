@@ -9,12 +9,9 @@
     ./programs/module.nix
     ./services/module.nix
     ./users/module.nix
-    ./security/module.nix
     ./home-manager/module.nix
 
     ./btrfs-snapshots.nix
     ./secure-mount-options.nix
-    ./impermanence.nix
-    ./switch.nix
   ];
 }

@@ -4,7 +4,7 @@
 }:
 let
   inherit (builtins) elem;
-  inherit (lib.modules) mkIf mkDefault;
+  inherit (lib.modules) mkIf;
 
   sys = config.custom.system;
   inherit (sys) fs;
@@ -25,15 +25,6 @@ in
       };
     };
 
-    # If lvm is enabled, then tell it to issue discard. This is
-    # good for SSDs and has almost no downsides on HDDs, so
-    # it's a good idea to enable it unconditionally.
-    environment.etc."lvm/lvm.conf".text = mkIf config.services.lvm.enable ''
-      devices {
-        issue_discards = 1
-      }
-    '';
-
     services = {
       # btrfs-scrub systemd service for periodically scrubbing listed
       # filesystems, which defaults to `/`. The service will be enabled
@@ -41,9 +32,6 @@ in
       btrfs.autoScrub = mkIf (elem "btrfs" fs.enabledFilesystems) {
         inherit (fs.btrfs.scrub) enable interval fileSystems;
       };
-
-      # I don't use lvm, can be disabled
-      lvm.enable = mkDefault false;
 
       # Discard blocks that are not in use by the filesystem, should be
       # generally good for SSDs. This service is enabled by default, but

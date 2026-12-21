@@ -1,8 +1,7 @@
 {
   imports = [
     ./systemd
-    ./databases # mysql, postgreqsl, redis and more
-    ./networking # wireguard and headscale
+    ./networking # wireguard
     ./login
 
     ./cron.nix
@@ -15,12 +14,10 @@
     ./location.nix
     ./misc.nix
     ./mpd.nix
-    ./ntpd.nix
     ./printing.nix
     ./prowlarr.nix
     ./radarr.nix
     ./runners.nix
-    ./searxng.nix
     ./sing-box.nix
     ./slskd.nix
     ./sonarr.nix

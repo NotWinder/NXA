@@ -1,5 +1,0 @@
-{
-  system.switch = {
-    enable = true;
-  };
-}
