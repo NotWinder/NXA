@@ -5,6 +5,10 @@
 }: {
   config = {
     custom.system = {
+      # The media stack above runs as oci-containers on Docker; docker is a
+      # per-host opt-in now, not a graphical-role default (code review P2.3).
+      virtualisation.docker.enable = true;
+
       services = {
         jellyfin.enable = true;
         prowlarr.enable = true;

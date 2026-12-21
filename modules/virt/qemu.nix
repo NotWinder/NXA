@@ -18,7 +18,8 @@ in
     ];
 
     virtualisation = {
-      kvmgt.enable = true;
+      # kvmgt removed (code review P2.3): Intel-only GVT-g, gone from recent
+      # kernels — re-enabling qemu must not inherit a broken default.
       spiceUSBRedirection.enable = true;
 
       libvirtd = {
