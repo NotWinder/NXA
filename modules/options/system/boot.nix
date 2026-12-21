@@ -13,8 +13,6 @@ in
   options.custom.system.boot = {
     enableKernelTweaks = mkEnableOption "security and performance related kernel parameters" // { default = true; };
     isUEFI = mkEnableOption "Whether or not the system supports uefi boot";
-    recommendedLoaderConfig = mkEnableOption "tweaks for common bootloader configs per my liking";
-    loadRecommendedModules = mkEnableOption "kernel modules that accommodate for most use cases" // { default = true; };
     tmpOnTmpfs =
       mkEnableOption ''
         `/tmp` living on tmpfs. false means it will be cleared manually on each reboot
@@ -23,16 +21,6 @@ in
         `boot.kernelPatches`
       ''
       // { default = config.boot.kernelPatches == [ ]; };
-
-    secureBoot = mkEnableOption ''
-      secure-boot with the necessary packages. Requires systemd-boot to be disabled
-    '';
-
-    silentBoot =
-      mkEnableOption ''
-        almost entirely silent boot process through `quiet` kernel parameter
-      ''
-      // { default = config.custom.system.boot.plymouth.enable; };
 
     initrd = {
       enableTweaks = mkEnableOption "quality of life tweaks for the initrd stage" // { default = true; };
@@ -74,7 +62,7 @@ in
     };
 
     loader = mkOption {
-      type = types.enum [ "none" "grub" "systemd-boot" ];
+      type = types.enum [ "none" "grub" ];
       default = "none";
       description = "The bootloader that should be used for the device.";
     };
@@ -84,32 +72,6 @@ in
         type = with types; nullOr str;
         default = "nodev";
         description = "The device to install the bootloader to.";
-      };
-    };
-
-    plymouth = {
-      enable = mkEnableOption "Plymouth boot splash";
-      withThemes = mkEnableOption ''
-        Whether or not themes from https://github.com/adi1090x/plymouth-themes
-        should be enabled and configured
-      '';
-
-      theme = mkOption {
-        type = types.str;
-        default = "hud_3";
-        description = ''
-          The adi1090x theme to use (see `pkgs.adi1090x-plymouth-themes`
-          for the available names).
-        '';
-      };
-    };
-
-    memtest = {
-      enable = mkEnableOption "memtest86+";
-      package = mkOption {
-        type = types.package;
-        default = pkgs.memtest86plus;
-        description = "The memtest package to use.";
       };
     };
   };

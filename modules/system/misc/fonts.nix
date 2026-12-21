@@ -63,7 +63,6 @@ in
       b612 # high legibility
       comic-neue
       corefonts # MS fonts
-      dejavu_fonts
       inter
       lato
       lexend

@@ -2,7 +2,7 @@
   imports = [
     ./distrobox.nix
     ./docker.nix
-    ./kubernetese.nix
+    ./kubernetes.nix
     ./qemu.nix
     ./waydroid.nix
   ];

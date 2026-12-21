@@ -21,8 +21,6 @@ in
         description = "Docker data root directory";
       };
     };
-    libvirt.enable = mkEnableOption "libvirt";
-    podman.enable = mkEnableOption "podman";
     qemu.enable = mkEnableOption "qemu";
     waydroid.enable = mkEnableOption "waydroid";
   };

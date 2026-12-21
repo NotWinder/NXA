@@ -9,15 +9,6 @@ let
   inherit (lib.modules) mkDefault;
   inherit (lib.attrsets) recursiveUpdate;
 
-  # shorthand alias to `lib.nixosSystem`
-  # `lib.nixosSystem` is a shallow wrapper around `lib.evalModules` that passes
-  # a few specialArgs and modules to bootstrap a working NixOS system. This is
-  # done implicitly in the wrapper and normally we would like to avoid using it
-  # however using `evalModules` to evaluate a system closure breaks e.g. the
-  # `documentation.nixos.enable` option which evaluates the module tree internally
-  # in which case `baseModules` will be missing
-  mkSystem = lib.nixosSystem;
-
   # global module path for nixos modules
   # while using nixosSystem, this will be set as a specialArgs internally
   modulesPath = "${nixpkgs}/nixos/modules";
@@ -28,6 +19,12 @@ let
   # when (not if) a new system is added to `hosts/default.nix` with minimum lines of code rewritten each time.
   # Ultimately this defines specialArgs we need and lazily merges any args and modules the host may choose
   # to pass to the builder.
+  #
+  # Note: we build on lib.nixosSystem rather than lib.evalModules directly —
+  # nixosSystem is a shallow wrapper that passes the specialArgs/modules needed
+  # to bootstrap a working NixOS system, and evaluating a system closure with
+  # raw evalModules breaks e.g. documentation.nixos.enable (it evaluates the
+  # module tree internally, where baseModules would be missing).
   mkNixosSystem =
     { withSystem
     , system
@@ -37,7 +34,7 @@ let
                        , self'
                        , ...
                        }:
-    mkSystem {
+    lib.nixosSystem {
       # specialArgs
       specialArgs = recursiveUpdate
         {
@@ -55,9 +52,6 @@ let
             hostPlatform = mkDefault args.system;
             flake.source = nixpkgs.outPath;
           };
-
-          # set baseModules in the place of nixos/lib/eval-config.nix's default argument
-          # _module.args.baseModules = import "${modulesPath}/module-list.nix";
         })
 
         # if host needs additional modules, append them
@@ -66,5 +60,5 @@ let
     });
 in
 {
-  inherit mkSystem mkNixosSystem;
+  inherit mkNixosSystem;
 }

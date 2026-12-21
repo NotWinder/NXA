@@ -103,10 +103,10 @@ in
         auto-optimise-store = true;
 
         # Allow sudo users to mark the following values as trusted
-        allowed-users = [ "root" "@wheel" "nix-builder" ];
+        allowed-users = [ "root" "@wheel" ];
 
         # Only allow sudo users to manage the nix store
-        trusted-users = [ "root" "@wheel" "nix-builder" ];
+        trusted-users = [ "root" "@wheel" ];
 
         # Let the system decide the number of max jobs
         # based on available system specs. Usually this is
@@ -205,14 +205,4 @@ in
         ];
       };
     };
-
-  # By default nix-gc makes no effort to respect battery life by avoiding
-  # GC runs on battery and fully commits a few cores to collecting garbage.
-  # This will drain the battery faster than you can say "Nix, what the hell?"
-  # and contribute heavily to you wanting to build a desktop (do that anyway.)
-  # For those curious (such as myself) desktops are always seen as "AC powered"
-  # so the service will not fail to fire if you are on a desktop system.
-  systemd.services.nix-gc = {
-    unitConfig.ConditionACPower = true;
-  };
 }

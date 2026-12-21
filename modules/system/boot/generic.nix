@@ -142,9 +142,6 @@ in
         # allows systemd to set and save the backlight state
         "acpi_backlight=native" # none | vendor | video | native
 
-        # prevent the kernel from blanking plymouth out of the fb
-        "fbcon=nodefer"
-
         # disable the cursor in vt to get a black screen during intermissions
         "vt.global_cursor_default=0"
 
@@ -157,24 +154,6 @@ in
         # (code review P1.7); gated on video.enable so headless servers no
         # longer get it.
         "video=HDMI-A-1:1600x900@59"
-      ])
-      ++ (optionals sys.boot.silentBoot [
-        # tell the kernel to not be verbose
-        "quiet"
-
-        # kernel log message level
-        "loglevel=3" # 1: sustem is unusable | 3: error condition | 7: very verbose
-
-        # udev log message level
-        "udev.log_level=3"
-
-        # lower the udev log level to show only errors or worse
-        "rd.udev.log_level=3"
-
-        # disable systemd status messages
-        # rd prefix means systemd-udev will be used instead of initrd
-        "systemd.show_status=auto"
-        "rd.systemd.show_status=auto"
       ]);
   };
 }

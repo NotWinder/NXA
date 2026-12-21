@@ -2,7 +2,6 @@
   imports = [
     ./adb.nix
     ./bash.nix
-    ./ccache.nix
     ./development.nix
     ./direnv.nix
     ./fish.nix

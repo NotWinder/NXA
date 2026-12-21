@@ -12,9 +12,8 @@ let
 in
 {
   imports = [
-    # boot/impermanence mounts
+    # boot mounts
     ./boot.nix
-    ./impermanence.nix
 
     ## network and overall hardening
     ./networking.nix

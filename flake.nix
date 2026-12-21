@@ -45,12 +45,6 @@
       };
     };
 
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.1.0";
-
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -76,11 +70,6 @@
     nyxexprs = {
       url = "github:NotAShelf/nyxexprs";
     };
-
-    # Impermanence
-    # doesn't offer much above properly used symlinks
-    # but it *is* convenient
-    impermanence.url = "github:nix-community/impermanence";
 
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";

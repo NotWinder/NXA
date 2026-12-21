@@ -2,26 +2,25 @@
 let
   inherit (inputs.nixpkgs) lib;
 
-  # Custom library extending nixpkgs.lib. All custom functions are under
-  # `lib.extendedLib.*` and also pulled into the top-level `lib.*` for convenience.
+  # Custom library extending nixpkgs.lib. Only helpers that are actually
+  # consumed are exposed, at the top level — the old `extendedLib.*`
+  # namespace had zero consumers outside this file (code review P3).
   nyxLib = self:
     let
       libArgs = { inherit inputs; lib = self; };
+
+      builders = import ./builders.nix libArgs;
+      hardware = import ./hardware.nix libArgs;
+      systemd = import ./systemd.nix libArgs;
+      themes = import ./themes.nix libArgs;
     in
     {
-      extendedLib = {
-        builders = import ./builders.nix libArgs;
-        hardware = import ./hardware.nix libArgs;
-        systemd = import ./systemd.nix libArgs;
-        themes = import ./themes.nix libArgs;
-      };
+      inherit (builders) mkNixosSystem;
+      inherit (hardware) isx86Linux;
+      inherit (systemd) mkGraphicalService;
+      inherit (themes) serializeTheme;
 
       xdgTemplate = ./xdg.nix;
-
-      inherit (self.extendedLib.builders) mkSystem mkNixosSystem;
-      inherit (self.extendedLib.hardware) isx86Linux primaryMonitor;
-      inherit (self.extendedLib.systemd) hardenService mkGraphicalService mkHyprlandService;
-      inherit (self.extendedLib.themes) serializeTheme compileSCSS;
     };
 
   extensions = lib.composeManyExtensions [
@@ -34,18 +33,16 @@ let
 in
 {
   perSystem = {
-    # Set the `lib` arg of the flake as the extended lib. If I am right, this should
-    # override the previous argument (i.e. the original nixpkgs.lib, provided by flake-parts
-    # as a reasonable default) with my own, which is the same nixpkgs library, but actually extended
-    # with my own custom functions.
+    # Provide the extended library as the `lib` module argument for every
+    # module in this flake (flake-parts would otherwise pass plain nixpkgs.lib).
     _module.args.lib = extendedLibrary;
+
+    # The same extended library is also a flake output, for referencing it
+    # from outside this flake.
+    # (Ctrl+C and Ctrl+V is the developer way it seems.)
   };
 
   flake = {
-    # Also set `lib` as a flake output, which allows for it to be referenced outside
-    # the scope of this flake. This is useful for when I want to refer to my extended
-    # library from outside this flake, or if someone wants to access my functions
-    # but that rarely happens, Ctrl+C and Ctrl+V is the developer way it seems.
     lib = extendedLibrary;
   };
 }
