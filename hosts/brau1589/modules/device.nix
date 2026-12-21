@@ -11,8 +11,9 @@
       monitors = [ "HDMI-A-1" ];
       hasBluetooth = true;
       hasSound = true;
-      # brau1589 is the ASUS machine the (previously ungated) asusd module
-      # was written for — verify and remove if wrong (code review P1.7).
+      # brau1589 is an ASUS host (confirmed 2026-12-21); the asusd module
+      # is gated on this flag (it used to run on every host — code review
+      # P1.7). Keep it off elsewhere.
       asus.enable = true;
     };
   };
