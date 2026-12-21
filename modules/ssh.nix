@@ -13,6 +13,10 @@
       config = {
         sops = {
           secrets = {
+            # Outbound keypair: the private key is copied to ~/.ssh for
+            # connecting to other hosts; the public key copy identifies it.
+            # Inbound authorized_keys is managed separately (plaintext public
+            # key) in modules/system/networking/ssh.nix.
             "ssh_private_key" = {
               mode = "0600";
               owner = "${sys.mainUser}";

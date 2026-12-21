@@ -56,7 +56,7 @@ passes `osConfig` correctly, and all 15 flake inputs are consumed.
 
 ---
 
-## 3. P1 — Bugs broken today
+## 3. P1 — Bugs broken today — ✅ COMPLETE 2026-12-21
 
 | # | Item | Status |
 |---|------|--------|
@@ -130,9 +130,21 @@ passes `osConfig` correctly, and all 15 flake inputs are consumed.
 
 ## 8. Work order
 
-- **Phase 0 (P0 security)** — see status table in §2.
-- **Phase 1 (quick wins)**: §3 bug fixes + trivially dead deletions.
-- **Phase 2 (security posture)**: firewall + nftables, sshd hardening, role-based package gating, lorian cleanup.
+- **Phase 0 (P0 security)** — ✅ COMPLETE 2026-12-21 (see status table in §2; committed + pushed).
+- **Phase 1 (quick wins)** — ✅ COMPLETE 2026-12-21 (§3 all items resolved; sing-box deferred by owner; committed + pushed).
+- **Phase 2 (security posture)** — IN PROGRESS 2026-12-21; see §9.
 - **Phase 3 (dead code purge)**: rest of §5 — one PR per tree.
-- **Phase 4 (structural)**: §6 items 2-8.
+- **Phase 4 (structural)**: §6 items 2-8 (item 9 partially done: lorian trimmed in Phase 1; graphical-role virt defaults remain for Phase 2).
 - **Phase 5 (tooling/docs)**: CI additions + doc pass.
+
+---
+
+## 9. Phase 2 (security posture) — status (2026-12-21)
+
+| # | Item | Status |
+|---|------|--------|
+| 1 | sshd hardening | `[x]` keys-only on every host: `PasswordAuthentication`/`KbdInteractiveAuthentication` off, `PermitRootLogin = "prohibit-password"`. Required fixing inbound auth first: nothing populated `authorized_keys` (the ssh feature only provisioned the *outbound* keypair), so key-only auth would have locked everyone out. The fleet public key is now a plaintext string in the global sshd module (public keys are not secret; `authorizedKeys.keyFiles` is read at eval time and cannot point at runtime sops paths). The sops `ssh_public_key` secret remains for the outbound keypair copy. ⚠️ nix now owns `~/.ssh/authorized_keys` — hand-added keys on a host are replaced on next switch. |
+| 2 | firewall + nftables | `[deferred]` skipped for now (owner decision 2026-12-21); firewall stays off, rationale documented in `modules/system/networking/module.nix`. |
+| 3 | graphical-role virt defaults (qemu/docker/kvmgt) | `[ ]` pending owner input on VM usage; docker must move to cipher/brau1589 (media stack) before the role default drops. kvmgt (Intel-only GVT-g, gone from recent kernels) can drop regardless. |
+| 4 | forticlient feature | `[x]` removed from brau1589's features and `modules/forticlient.nix` deleted (replaced by vpnc). The strongswan overlay + `integrity_test` bits stay — nm-l2tp's L2TP/IPsec needs IKEv1 regardless of FortiGate. |
+| 5 | Minor leftovers (qemu `namespaces = []`/`dynamic_ownership` confirmation, Tor double-gating comment) | `[ ]` pending. |
