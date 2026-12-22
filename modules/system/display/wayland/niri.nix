@@ -11,7 +11,7 @@ let
   # only ships libdisplay-info v0.4.0. With config.allowAliases = false, the
   # libdisplay-info_0_2 alias is stripped, so the overlay's callPackage falls
   # back to libdisplay-info (0.4.0) and hits an assertion. Provide it explicitly.
-  libdisplay-info-0_2 = pkgs.libdisplay-info.overrideAttrs (old: {
+  libdisplay-info-0_2 = pkgs.libdisplay-info.overrideAttrs (_old: {
     version = "0.2.0";
     src = pkgs.fetchFromGitLab {
       domain = "gitlab.freedesktop.org";
@@ -28,7 +28,7 @@ in
   ];
   config = mkIf config.custom.usrEnv.programs.niri.enable {
     nixpkgs.overlays = [
-      (final: _prev: { libdisplay-info_0_2 = libdisplay-info-0_2; })
+      (_final: _prev: { libdisplay-info_0_2 = libdisplay-info-0_2; })
       inputs.niri.overlays.niri
     ];
     programs.niri = {

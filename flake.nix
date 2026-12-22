@@ -116,7 +116,7 @@
         # of `modules/roles/` auto-load; `modules/_lib/` is skipped by
         # import-tree's `/_` convention.
         ((
-          (inputs.import-tree).filter (path:
+          inputs.import-tree.filter (path:
             builtins.match ".*/(options|system|hardware|nix|virt|profiles)/.*" path == null)
         )
           ./modules)

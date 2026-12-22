@@ -4,7 +4,7 @@
 # home-manager side; per-host secret entries live in the host modules
 # (hosts/<name>/modules/*) and consumers read paths via
 # `config.sops.secrets.<name>.path`.
-{ ... }:
+_:
 {
   flake.modules.nixos.sops = {
     sops = {

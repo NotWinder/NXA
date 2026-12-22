@@ -3,7 +3,7 @@
 # umbrella option (drives the system gaming tree) and composes the
 # homeManager gaming aspect (internally gated on the same umbrella). The
 # feature selection replaces the old `custom.profiles.gaming.enable` option.
-{ ... }:
+_:
 {
   flake.modules.nixos.gaming = {
     config = {

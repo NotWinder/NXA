@@ -39,7 +39,8 @@ If using **manual filesystem config**, create `hosts/<hostname>/fs.nix` with you
 ## Step 4: Create module files under `hosts/<hostname>/modules/`
 
 At minimum, create a `default.nix` that imports your host-specific option files
-(`device.nix`, `profiles.nix`, `usrEnv.nix`, and `system.nix` if needed). These
+(`device.nix`, `profiles.nix`, `usrEnv.nix`, plus `system.nix` and `style.nix`
+(GTK/Qt theming, see `hosts/cipher`) if needed). These
 set the `config.custom.*` options; see the existing hosts and `modules/options/`
 for the full option tree. Pick the window manager with
 `custom.usrEnv.programs.<hyprland|niri>.enable = true`.

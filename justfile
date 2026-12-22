@@ -27,8 +27,12 @@ format:
 format-check:
     nix fmt -- --check .
 
-format-sh:
-    shfmt -w **/*.sh
+# unused code and anti-patterns (tools come from `nix develop`)
+lint:
+    deadnix --fail .
+    statix check .
 
-shellcheck:
-    shellcheck **/*.sh || true
+# update every flake input, then check that all hosts still evaluate
+update:
+    nix flake update
+    just check-eval

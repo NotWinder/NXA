@@ -34,14 +34,15 @@ nix flake check                                     # build every host (checks.<
 just check-eval                                     # evaluate every host without building (see justfile; not `nix flake check --no-build`, whose read-only store breaks on a fresh machine)
 nix flake show [--json | jq '.']                    # discover all outputs
 nix build .#nixosConfigurations.<hostname>.config.system.build.toplevel  # build single host
-nix develop                                         # shell with nixpkgs-fmt, shellcheck, shfmt, just, jq, yamllint, sops
+nix develop                                         # shell with nixpkgs-fmt, deadnix, statix, just, jq, sops
+just lint                                           # deadnix + statix (run inside `nix develop`; CI enforces it)
+just update                                         # update flake inputs, then check-eval
 ```
 
 Formatting (run before committing):
 ```bash
 nix fmt                                             # nixpkgs-fmt over the tree; `nix fmt -- --check .` to check only
-shellcheck **/*.sh || true && shfmt -w **/*.sh || true
-jq . <file>.json >/dev/null && yamllint -c .yamllint.yaml <file>.yaml || true
+jq . <file>.json >/dev/null                         # validate JSON
 ```
 
 Flake tooling outputs (formatter, dev shell, per-host checks) live in `modules/dev.nix`; the colmena deployment hive (`colmenaHive`, one node per host, reusing each host's modules) in `modules/deploy.nix`. Deploy with `colmena apply --on <host>` or `just deploy <host>`.
@@ -60,23 +61,23 @@ Flake tooling outputs (formatter, dev shell, per-host checks) live in `modules/d
 - The repo contains `secrets/secrets.yaml` (SOPS-encrypted) and `secrets/.sops.yaml` (age key config).
 - Agents must never print, transmit, or commit secrets.
 - Use the repo's existing SOPS workflow (age keys + sops-nix) — do not add raw secrets to commits.
-- **Sops conventions (phase 5):** the global `defaultSopsFile = ../secrets/secrets.yaml` lives in `modules/sops.nix` (a universal `nixos.sops` aspect, composed for every host); per-host secret entries (e.g. brau1589's `sops.secrets.vaultwarden_server_key`) live in the host's own `hosts/<name>/modules/system.nix`; consumers read paths via `config.sops.secrets.<name>.path` (see `modules/system/services/networking/wireguard.nix`, `modules/system/programs/ssh.nix`).
+- **Sops conventions (phase 5):** the global `defaultSopsFile = ../secrets/secrets.yaml` lives in `modules/sops.nix` (a universal `nixos.sops` aspect, composed for every host); secret entries are declared by the module that uses them (e.g. the MusicBrainz ones in `modules/profiles/workstation.nix`), host-only ones in `hosts/<name>/modules/system.nix`; consumers read paths via `config.sops.secrets.<name>.path` (see `modules/system/services/networking/wireguard.nix`, `modules/system/programs/ssh.nix`).
 
 ## Commits & PRs
 
 - One-line imperative summary + body explaining why, not just what.
 - Do not force-push main branches. Prefer a branch + PR for rebases.
-- CI (`.github/workflows/check.yml`): formatting + host evaluation (`just check-eval`) on every push/PR; per-host builds on pushes to `main` and manual runs. No pre-commit hooks are configured.
+- CI (`.github/workflows/check.yml`): formatting, `just lint` and `just check-eval` on every push/PR; per-host builds on pushes to `main` and manual runs. No pre-commit hooks are configured.
 
 ## Tooling
 
 - If formatting tools aren't installed locally: `nix fmt` or `nix develop`
-- The `.gitignore` only ignores `result`, `result-*`, `.direnv/`, and `*.hm.old`.
+- The `.gitignore` ignores `result`, `result-*`, `.direnv/`, `.claude/`, `*.hm.old` and `hosts/*/certs/*.key`.
 
 ## Before committing
 
 - Run `nix fmt` (nixpkgs-fmt) on changed `.nix` files.
-- Run `shfmt`/`shellcheck` on changed shell scripts.
+- Run `just lint` inside `nix develop`.
 - Ensure no secrets are staged.
 - Run `just check-eval` (or `nix flake check` to also build) if the change touches build logic. Don't read package contents at eval time (`readFile`/`pathExists` on a package, i.e. IFD): CI disallows it.
 

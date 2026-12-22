@@ -11,12 +11,12 @@
 
     devShells.default = pkgs.mkShellNoCC {
       packages = with pkgs; [
+        deadnix
         jq
         just
         nixpkgs-fmt
-        shellcheck
-        shfmt
         sops
+        statix
         yamllint
       ];
     };

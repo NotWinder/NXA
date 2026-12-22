@@ -1,4 +1,4 @@
-{ config, pkgs, lib, osConfig, ... }:
+{ lib, osConfig, ... }:
 let
   inherit (lib) mkIf;
   inherit (osConfig) custom;

@@ -2,7 +2,7 @@
 # on a host provides both the nixos side (sops secret provisioning + key
 # copy service) and the homeManager side (ssh config / host aliases). The
 # feature selection replaces the old `custom.system.enableSshSecrets` gate.
-{ ... }:
+_:
 {
   flake.modules.nixos.ssh = { config, ... }:
     let

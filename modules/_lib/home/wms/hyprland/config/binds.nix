@@ -1,4 +1,4 @@
-{ config, lib, pkgs, osConfig, ... }:
+{ lib, pkgs, osConfig, ... }:
 let
   inherit (lib) mkIf;
   inherit (lib.meta) getExe;

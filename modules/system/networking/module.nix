@@ -30,7 +30,7 @@
 
   # FortiGate L2TP/IPsec needs IKEv1, which strongswan 6 builds without by default
   nixpkgs.overlays = [
-    (final: prev: {
+    (_final: prev: {
       strongswan = prev.strongswan.overrideAttrs (o: {
         configureFlags = o.configureFlags ++ [ "--enable-ikev1" ];
       });

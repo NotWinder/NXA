@@ -7,6 +7,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# a newer push makes the previous run's builds pointless
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   eval:
     name: Evaluate and format
@@ -28,18 +33,14 @@ jobs:
       - name: Check nix formatting
         run: nix fmt -- --check .
 
-      # Instantiates every host (plus the dev shell, formatter and colmena hive) without
-      # building them; the build job below does the slow builds. Not
-      # `nix flake check --no-build`: that evaluates with a read-only store,
-      # so flake inputs that read their own source (e.g. hyprland) fail on a
-      # fresh runner. Some configured packages require IFD, so this matches
-      # the normal Nix evaluation policy used by `just check-eval`.
+      - name: Lint
+        run: nix develop -c just lint
+
+      # Instantiates every host without building them; the build job below
+      # does the slow builds. See the justfile for why this is not
+      # `nix flake check --no-build`.
       - name: Evaluate hosts
-        run: |
-          nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'
-          nix eval --raw .#devShells.x86_64-linux.default.drvPath
-          nix eval --raw .#formatter.x86_64-linux.drvPath
-          nix eval --json .#colmenaHive.deploymentConfig --apply 'builtins.mapAttrs (_: d: d.targetHost)'
+        run: nix develop -c just check-eval
 
       - name: List hosts
         id: hosts

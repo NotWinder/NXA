@@ -77,8 +77,8 @@
       (hostname: cfg:
         mkNixosSystem {
           inherit withSystem;
-          hostname = hostname;
-          system = cfg.system;
+          inherit hostname;
+          inherit (cfg) system;
           modules = mkModulesFor hostname cfg;
         })
       hosts;

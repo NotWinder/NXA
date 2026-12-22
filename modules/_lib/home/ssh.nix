@@ -1,5 +1,4 @@
-{ config
-, osConfig
+{ osConfig
 , ...
 }:
 let

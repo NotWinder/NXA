@@ -1,10 +1,10 @@
-{ lib, pkgs, config, osConfig, ... }:
+{ lib, pkgs, osConfig, ... }:
 let
   inherit (lib) mkIf;
   inherit (osConfig) custom;
 
   prg = custom.usrEnv.programs;
-  gui = prg.gui;
+  inherit (prg) gui;
 in
 {
   config = mkIf gui.obs.enable {

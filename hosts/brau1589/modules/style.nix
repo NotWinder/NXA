@@ -1,4 +1,4 @@
-{ config, pkgs, ... }: {
+{ pkgs, ... }: {
   config.custom.style = {
     forceGtk = true;
 

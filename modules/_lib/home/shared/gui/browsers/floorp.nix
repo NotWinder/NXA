@@ -1,4 +1,4 @@
-{ lib, config, osConfig, ... }:
+{ lib, osConfig, ... }:
 let
   inherit (lib) mkIf;
   inherit (builtins) elem;

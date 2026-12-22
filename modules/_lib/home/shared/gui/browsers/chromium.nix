@@ -1,4 +1,4 @@
-{ lib, pkgs, config, osConfig, ... }:
+{ lib, pkgs, osConfig, ... }:
 let
   inherit (lib) mkIf concatStringsSep;
   inherit (builtins) elem;

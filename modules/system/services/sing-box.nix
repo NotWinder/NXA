@@ -1,6 +1,5 @@
 { config
 , lib
-, pkgs
 , ...
 }:
 with lib; let
@@ -11,7 +10,7 @@ in
   config = mkIf cfg.enable {
     users.users.${cfg.user} = {
       isSystemUser = true;
-      group = cfg.group;
+      inherit (cfg) group;
     };
     users.groups.${cfg.group} = { };
 

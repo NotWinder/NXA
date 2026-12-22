@@ -4,7 +4,7 @@
 }:
 let
   inherit (lib.options) mkOption;
-  inherit (lib.types) either listOf package str int bool;
+  inherit (lib.types) package str int bool;
 in
 {
   imports = [

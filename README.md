@@ -39,7 +39,7 @@ nix build .#nixosConfigurations.<hostname>.config.system.build.toplevel
 # Format (check only: nix fmt -- --check .)
 nix fmt
 
-# Shell with the formatting/lint tools (nixpkgs-fmt, shellcheck, shfmt, just, ...)
+# Shell with the formatting/lint tools (nixpkgs-fmt, deadnix, statix, just, ...)
 nix develop
 
 # Deploy with colmena (every host is a node, reached by its hostname)

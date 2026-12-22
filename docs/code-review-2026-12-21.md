@@ -137,7 +137,7 @@ Purged as listed, except: `nftables.enable` kept (deferred firewall work, P2.2),
 - **Phase 2 (security posture)** — IN PROGRESS 2026-12-21; see §9.
 - **Phase 3 (dead code purge)** — ✅ COMPLETE 2026-12-21 (5 commits; see §5 for the syncthing exception + kept-for-P4 items).
 - **Phase 4 (structural)** — ✅ 2026-12-22: §6 items 2-5, 8 and 10-12 (item 7 was covered by Phase 3). Item 6 (ssh) skipped by the owner. The ZFS kernel conflict in §4 is parked for much later (owner, 2026-12-22); check cipher before touching it. Deviations: `custom.usrEnv.desktop` was removed rather than wired up (brau1589 runs two WMs); hosts default to the `desktop` home aspect instead of one named after the host; `nyxexprs` has no nixpkgs input to follow.
-- **Phase 5 (tooling/docs)**: CI additions + doc pass.
+- **Phase 5 (tooling/docs)** — ✅ 2026-12-22: deadnix + statix in CI (`repeated_keys` disabled, ZFS module excluded from statix), concurrency group, CI calls `just check-eval`, shell tooling removed, `just update`, doc fixes. Skipped: scheduled update job, aarch64 eval (all hosts are x86_64).
 
 ---
 

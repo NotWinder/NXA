@@ -5,7 +5,7 @@ let
   # Custom library extending nixpkgs.lib. Only helpers that are actually
   # consumed are exposed, at the top level — the old `extendedLib.*`
   # namespace had zero consumers outside this file (code review P3).
-  nyxLib = self:
+  nxaLib = self:
     let
       libArgs = { inherit inputs; lib = self; };
 
@@ -29,7 +29,7 @@ let
   ];
 
   # Extend default library
-  extendedLibrary = (lib.makeExtensible nyxLib).extend extensions;
+  extendedLibrary = (lib.makeExtensible nxaLib).extend extensions;
 in
 {
   perSystem = {

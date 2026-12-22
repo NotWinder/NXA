@@ -1,0 +1,4 @@
+# separate `services.x = ...;` lines are normal NixOS module style
+disabled = ["repeated_keys"]
+# left as is until the ZFS kernel conflict has been looked at
+ignore = [".direnv", "modules/system/fs/zfs"]

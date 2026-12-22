@@ -4,7 +4,7 @@
 # Loaded into the flake-parts module space; closes over `self` so the
 # `xdgTemplate` lib function remains available without `extraSpecialArgs`.
 { self, ... }: {
-  flake.modules.homeManager.xdg = { config, pkgs, lib, osConfig, ... }:
+  flake.modules.homeManager.xdg = { config, pkgs, osConfig, ... }:
     let
       inherit (osConfig) custom;
 

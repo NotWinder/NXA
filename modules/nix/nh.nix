@@ -1,11 +1,8 @@
 { inputs
 , config
-, lib
 , ...
 }:
 let
-  inherit (lib) mkIf;
-
   sys = config.custom.system;
 in
 {
