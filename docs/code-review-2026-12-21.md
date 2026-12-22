@@ -90,7 +90,7 @@ passes `osConfig` correctly, and all 15 flake inputs are consumed.
 
 ## 5. P3 — Dead code inventory — ✅ COMPLETE 2026-12-21 (5 commits)
 
-Purged as listed, except: `nftables.enable` kept (deferred firewall work, P2.2), `usrEnv.desktop`/`device.monitors`/`screenlock` kept for the P4 WM-selection consolidation, `virtualisation.enable` now consumed (k8s gate, P1). New finding during the purge: **`syncthing` was listed as dead but is actually enabled unconditionally** by `modules/system/services/syncthing.nix` on every host (no config, no host asked for it) — left running, flagged for the owner.
+Purged as listed, except: `nftables.enable` kept (deferred firewall work, P2.2), `usrEnv.desktop`/`device.monitors`/`screenlock` kept for the P4 WM-selection consolidation, `virtualisation.enable` now consumed (k8s gate, P1). New finding during the purge: **`syncthing` was listed as dead but is actually enabled unconditionally** by `modules/system/services/syncthing.nix` on every host (no config, no host asked for it) — left running; the owner decided to keep it (2026-12-22).
 
 | Area | Items |
 |---|---|
@@ -136,7 +136,7 @@ Purged as listed, except: `nftables.enable` kept (deferred firewall work, P2.2),
 - **Phase 1 (quick wins)** — ✅ COMPLETE 2026-12-21 (§3 all items resolved; sing-box deferred by owner; committed + pushed).
 - **Phase 2 (security posture)** — IN PROGRESS 2026-12-21; see §9.
 - **Phase 3 (dead code purge)** — ✅ COMPLETE 2026-12-21 (5 commits; see §5 for the syncthing exception + kept-for-P4 items).
-- **Phase 4 (structural)** — ✅ 2026-12-22: §6 items 2-5, 8 and 10-12 (item 7 was covered by Phase 3). Item 6 (ssh) skipped by the owner. The ZFS kernel conflict in §4 is untouched until the owner has checked cipher. Deviations: `custom.usrEnv.desktop` was removed rather than wired up (brau1589 runs two WMs); hosts default to the `desktop` home aspect instead of one named after the host; `nyxexprs` has no nixpkgs input to follow.
+- **Phase 4 (structural)** — ✅ 2026-12-22: §6 items 2-5, 8 and 10-12 (item 7 was covered by Phase 3). Item 6 (ssh) skipped by the owner. The ZFS kernel conflict in §4 is parked for much later (owner, 2026-12-22); check cipher before touching it. Deviations: `custom.usrEnv.desktop` was removed rather than wired up (brau1589 runs two WMs); hosts default to the `desktop` home aspect instead of one named after the host; `nyxexprs` has no nixpkgs input to follow.
 - **Phase 5 (tooling/docs)**: CI additions + doc pass.
 
 ---
