@@ -20,16 +20,29 @@
       # top-level module.nix, which transitively imports the full tree.
       trees = [ "base" "hardware" "nix" "system" "virt" "profiles" ];
 
-      hosts = {
-        amadeus = { roles = [ "graphical" ]; home = [ "amadeus" ]; features = [ ]; system = "x86_64-linux"; };
-        brau1589 = { roles = [ "graphical" ]; home = [ "brau1589" ]; features = [ "ssh" "gaming" ]; system = "x86_64-linux"; };
-        cipher = { roles = [ "graphical" ]; home = [ "cipher" ]; features = [ "ssh" "gaming" ]; system = "x86_64-linux"; };
-        heu = { roles = [ "graphical" ]; home = [ "heu" ]; features = [ ]; system = "x86_64-linux"; };
-        lorian = { roles = [ "headless" "server" ]; home = [ "lorian" ]; features = [ ]; system = "x86_64-linux"; };
-        magi = { roles = [ "graphical" ]; home = [ "magi" ]; features = [ ]; system = "x86_64-linux"; };
-        salieri = { roles = [ "graphical" ]; home = [ "salieri" ]; features = [ ]; system = "x86_64-linux"; };
-        wired = { roles = [ "graphical" ]; home = [ "wired" ]; features = [ "ssh" ]; system = "x86_64-linux"; };
+      # per-host overrides of these defaults
+      defaults = {
+        roles = [ "graphical" ];
+        home = [ "desktop" ];
+        features = [ ];
+        system = "x86_64-linux";
       };
+
+      hosts = builtins.mapAttrs (_: host: defaults // host) {
+        amadeus = { };
+        brau1589 = { home = [ "brau1589" ]; features = [ "ssh" "gaming" ]; };
+        cipher = { features = [ "ssh" "gaming" ]; };
+        heu = { };
+        lorian = { roles = [ "headless" "server" ]; home = [ "lorian" ]; };
+        magi = { };
+        salieri = { };
+        wired = { features = [ "ssh" ]; };
+      };
+
+      checkFeature = f:
+        if registry.nixos ? ${f} || registry.homeManager ? ${f}
+        then f
+        else throw "hosts/default.nix: unknown feature '${f}'";
 
       mkModulesFor = hostname: { roles, home, features, ... }:
         flatten [
@@ -47,15 +60,15 @@
           # 4. Multi-class feature aspects. A feature may provide a nixos
           #    and/or a homeManager side (`or { }` makes either optional);
           #    the home side is appended to the HM aspect selection below.
-          (map (f: registry.nixos.${f} or { }) features)
+          (map (f: registry.nixos.${checkFeature f} or { }) features)
 
           # 5. Extra modules (sops-nix, home-manager) — LAST
           sops-nix
           hm
 
           # 6. Select this host's home-manager aspects by name.
-          #    `home` names per-user entries in the `flake.modules.homeManager`
-          #    registry (modules/home/users/); `features` appends the feature
+          #    `home` names entries in the `flake.modules.homeManager`
+          #    registry (per-user deltas in modules/home/users/); `features` appends the feature
           #    aspects of the same registry (e.g. ssh, gaming).
           { config.custom.usrEnv.home.aspects = home ++ builtins.filter (f: registry.homeManager ? ${f}) features; }
         ];

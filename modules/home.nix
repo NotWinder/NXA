@@ -4,9 +4,8 @@
   #
   # Consumed by ../home/module.nix: `home-manager.users.<mainUser>.imports`
   # composes the aspects listed in `custom.usrEnv.home.aspects` (selected
-  # per host in hosts/default.nix). Shared aspects live here; per-user
-  # aspects (one file per host under `modules/home/users/`) compose the
-  # shared ones and carry per-user deltas (Phase 3d).
+  # per host in hosts/default.nix). Shared aspects live here; hosts that need
+  # deltas get their own aspect under `modules/home/users/`.
   #
   # The closure-captured aspects (dankMaterial, zen, foot, randomize,
   # hyprlock, hyprpaper, xdg) are defined in separate files under
@@ -18,9 +17,8 @@
       imports = [ ./_lib/home/base.nix ];
     };
 
-    # The full graphical setup every desktop user composes; per-user aspects
-    # import this and add only their own deltas (headless users take
-    # base + cli instead).
+    # The full graphical setup, and the default for every host (headless hosts
+    # take base + cli instead).
     desktop = {
       imports = [
         self.modules.homeManager.base
@@ -33,7 +31,7 @@
 
     cli = {
       imports = [
-        ./_lib/home/cipher/cli
+        ./_lib/home/shared/cli
         self.modules.homeManager.git
       ];
     };
@@ -55,7 +53,7 @@
         self.modules.homeManager.hyprpaper
         self.modules.homeManager.hyprland
         self.modules.homeManager.niri
-        ./_lib/home/cipher/gui
+        ./_lib/home/shared/gui
       ];
     };
 
@@ -77,7 +75,7 @@
     };
 
     themes = {
-      imports = [ ./_lib/home/cipher/themes ];
+      imports = [ ./_lib/home/shared/themes ];
     };
   };
 }

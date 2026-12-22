@@ -13,7 +13,7 @@
       prg = osConfig.custom.usrEnv.programs;
 
       # not every palette has its own foot preset
-      presets = ../_lib/home/cipher/gui/terminals/foot/presets;
+      presets = ../_lib/home/shared/gui/terminals/foot/presets;
       preset =
         if builtins.pathExists (presets + "/${slug}")
         then presets + "/${slug}/colors.nix"
