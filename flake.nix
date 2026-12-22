@@ -90,6 +90,14 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
+
+    # Universal anime games launcher (luau-script driven) with its NixOS
+    # module; opted into per-host (brau1589), not part of the shared
+    # gaming feature.
+    anime-games-launcher = {
+      url = "github:an-anime-team/anime-games-launcher";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ { flake-parts, ... }:
