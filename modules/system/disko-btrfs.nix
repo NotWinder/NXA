@@ -1,10 +1,4 @@
-{ inputs, pkgs, ... }:
-let
-  diskDevice =
-    if builtins.getEnv "DISKO_DEVICE" != ""
-    then builtins.getEnv "DISKO_DEVICE"
-    else "/dev/sda";
-in
+{ inputs, pkgs, lib, ... }:
 {
   imports = [ inputs.disko.nixosModules.disko ];
   config = {
@@ -12,7 +6,8 @@ in
       disk = {
         main = {
           type = "disk";
-          device = diskDevice;
+          # only used when partitioning; override per host before installing
+          device = lib.mkDefault "/dev/sda";
           content = {
             type = "gpt";
             partitions = {

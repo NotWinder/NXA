@@ -32,6 +32,9 @@ If using **disko** (btrfs with automatic partitioning):
 ```nix
 {
   imports = [../../modules/system/disko-btrfs.nix];
+
+  # the disk to partition (default: /dev/sda); check with `lsblk` first
+  disko.devices.disk.main.device = "/dev/disk/by-id/<disk-id>";
 }
 ```
 
@@ -124,6 +127,7 @@ colmena apply-local --sudo       # on the host itself
 For disko-based installs (first-time setup):
 
 ```bash
-sudo nix run github:nix-community/disko -- --mode disko ./hosts/<hostname>/fs.nix
+# erases the disk set in hosts/<hostname>/fs.nix
+sudo nix run github:nix-community/disko -- --mode destroy,format,mount --flake .#<hostname>
 sudo nixos-install --flake .#<hostname>
 ```

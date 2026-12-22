@@ -9,12 +9,14 @@ let
   inherit (lib.attrsets) filterAttrs;
 
   btrfsMounts = filterAttrs (_: mount: mount.fsType == "btrfs") config.fileSystems;
+  # disko hosts have a dedicated subvolume; the others keep using /var/lib
+  snapshotDir = if config.fileSystems ? "/snapshots" then "/snapshots" else "/var/lib/snapshots";
   hasHomeSubvolume = length (attrNames (filterAttrs (_: mount: mount.mountPoint == "/home") btrfsMounts)) > 0;
 in
 {
   config = mkIf (length (attrNames btrfsMounts) > 0) {
     systemd = {
-      tmpfiles.settings."10-snapshots"."/var/lib/snapshots".d = {
+      tmpfiles.settings."10-snapshots".${snapshotDir}.d = {
         user = "root";
         group = "root";
       };
@@ -35,7 +37,7 @@ in
         script = ''
           set -eu
 
-          snapshot_dir=/var/lib/snapshots
+          snapshot_dir=${snapshotDir}
           mkdir -p "$snapshot_dir"
           btrfs subvolume snapshot -r /home "$snapshot_dir/$(date +%s)"
 
@@ -45,7 +47,7 @@ in
               done
         '';
         unitConfig = {
-          RequiresMountsFor = [ "/home" "/var/lib/snapshots" ];
+          RequiresMountsFor = [ "/home" snapshotDir ];
         };
         serviceConfig = {
           Type = "oneshot";
