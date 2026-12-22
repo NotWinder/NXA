@@ -12,7 +12,7 @@ in
   # pre-boot and bootloader configurations
   options.custom.system.boot = {
     enableKernelTweaks = mkEnableOption "security and performance related kernel parameters" // { default = true; };
-    isUEFI = mkEnableOption "Whether or not the system supports uefi boot";
+    isUEFI = mkEnableOption "Whether or not the system supports uefi boot" // { default = true; };
     tmpOnTmpfs =
       mkEnableOption ''
         `/tmp` living on tmpfs. false means it will be cleared manually on each reboot
@@ -57,7 +57,7 @@ in
 
     loader = mkOption {
       type = types.enum [ "none" "grub" ];
-      default = "none";
+      default = "grub";
       description = "The bootloader that should be used for the device.";
     };
 

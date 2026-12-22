@@ -127,7 +127,8 @@ aspects gate on `config.custom.*` (NixOS) or `osConfig.custom.*`
 | `gui` | Desktop composition: WM aspects + closure-captured aspects below |
 | `themes` | Theming (GTK, Qt, colorscheme) |
 | `misc` | Misc config; composes `xdg` |
-| `hyprland` / `niri` / `sway` | Per-WM aspects, gated on `osConfig.custom.programs.<wm>.enable` |
+| `desktop` | The default for every host: composes `base`, `cli`, `gui`, `themes`, `misc` |
+| `hyprland` / `niri` | Per-WM aspects, gated on `osConfig.custom.usrEnv.programs.<wm>.enable` |
 | `dankMaterial` | DankMaterialShell (dms) shell, quickshell layer rules; composes `gui` |
 | `zen` | Zen browser beta home module; composes `gui` |
 | `foot` | Foot terminal (nyxexprs `foot-transparent`); composes `gui` |
@@ -137,7 +138,7 @@ aspects gate on `config.custom.*` (NixOS) or `osConfig.custom.*`
 | `xdg` | XDG dirs/mime/user-dirs config; composes `misc` |
 | `ssh` | Feature (home side): ssh config / host aliases |
 | `gaming` | Feature (home side): gaming programs, gated on the umbrella option |
-| `amadeus` … `wired` | Per-user aspects (`modules/home/users/`) composing the shared ones by name |
+| `brau1589`, `lorian` | Per-host aspects (`modules/home/users/`) for hosts that differ from `desktop` |
 
 The closure-captured aspects close over flake-parts args (`inputs`,
 `inputs'`, `self`) instead of relying on `extraSpecialArgs`; the `ssh`/`gaming`
@@ -150,10 +151,9 @@ names overlap deliberately, so a host selects both sides with one
 
 `lib` is nixpkgs' library extended with:
 
-- `mkNixosSystem`, `mkSystem` — host system builders
-- `mkGraphicalService`, `mkHyprlandService`, `hardenService` — systemd helpers
-- `primaryMonitor`, `isx86Linux` — hardware helpers
-- `serializeTheme`, `compileSCSS`, `xdgTemplate` — theme/build helpers
+- `mkNixosSystem` — host system builder
+- `mkGraphicalService` — systemd helper
+- `isx86Linux`, `serializeTheme`, `xdgTemplate`
 
 ### `nixosConfigurations.*`
 
@@ -174,9 +174,8 @@ All custom options live under `config.custom.*`:
 
 - `custom.device.*` — hardware description (CPU, GPU, monitors)
 - `custom.system.*` — system-level options (boot, services, users)
-- `custom.usrEnv.*` — user environment (programs, GUI, desktop)
+- `custom.usrEnv.*` — user environment (programs, window managers, GUI)
 - `custom.style.*` — theming (GTK, Qt, colorscheme)
-- `custom.profiles.*` — composable feature sets (workstation, gaming)
-- `custom.programs.*` — per-program enable flags (hyprland, niri, etc.)
-- `custom.hardware.*` — hardware driver options (nvidia)
+- `custom.profiles.*` — composable feature sets (workstation)
 - `custom.services.*` — service options (greetd)
+- `custom.meta.*` — host metadata

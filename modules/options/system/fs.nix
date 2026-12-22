@@ -17,7 +17,7 @@ in
   options.custom.system.fs = {
     enabledFilesystems = mkOption {
       type = listOf (enum supportedFilesystems);
-      default = [ "vfat" ];
+      default = [ "btrfs" "vfat" "ntfs" "exfat" ];
       description = ''
         List of filesystems that will be supported by the current host.
 

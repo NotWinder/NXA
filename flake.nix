@@ -19,7 +19,8 @@
     };
 
     dms = {
-      url = "github:duxlabs-dev/dux-shell/stable";
+      # personal fork, pinned so that `nix flake update` does not move it
+      url = "github:duxlabs-dev/dux-shell/52f8e6d44ec9b71078787df55e31fa548709e003";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -28,6 +29,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # hyprland keeps its own nixpkgs so that its binary cache matches;
+    # hyprlock and hyprpaper follow it.
     hyprland.url = "github:hyprwm/Hyprland";
     hyprlock = {
       url = "github:hyprwm/hyprlock";
@@ -66,7 +69,7 @@
     };
 
     # Personal collection of packages and modules
-    # that are too unstable or too personal for nyxexprs.
+    # that are too unstable or too personal for nixpkgs.
     nyxexprs = {
       url = "github:NotAShelf/nyxexprs";
     };

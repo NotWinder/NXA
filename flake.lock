@@ -190,8 +190,8 @@
       },
       "original": {
         "owner": "duxlabs-dev",
-        "ref": "stable",
         "repo": "dux-shell",
+        "rev": "52f8e6d44ec9b71078787df55e31fa548709e003",
         "type": "github"
       }
     },

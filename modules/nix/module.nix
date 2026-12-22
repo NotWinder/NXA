@@ -61,7 +61,8 @@ in
 
       # This will additionally add your inputs to the system's legacy channels
       # Making legacy nix commands consistent as well
-      nixPath = mapAttrsToList (key: _: "${key}=flake:${key}") config.nix.registry;
+      nixPath = mapAttrsToList (key: _: "${key}=flake:${key}")
+        (removeAttrs config.nix.registry [ "default-flake" ]);
 
       # Run the Nix daemon on lowest possible priority so that my system
       # stays responsive during demanding tasks such as GC and builds.
@@ -71,8 +72,7 @@ in
       daemonIOSchedClass = "idle";
       daemonIOSchedPriority = 7;
 
-      # Automatically optimize nix store my removing hard links
-      # do it after the gc.
+      # Deduplicate the store with hard links once a day
       optimise = {
         automatic = true;
         dates = [ "04:00" ];
@@ -98,9 +98,6 @@ in
         # this setting is in bytes, so we multiply with 1024 thrice
         min-free = "${toString (5 * 1024 * 1024 * 1024)}";
         max-free = "${toString (10 * 1024 * 1024 * 1024)}";
-
-        # Automatically optimise symlinks
-        auto-optimise-store = true;
 
         # Allow sudo users to mark the following values as trusted
         allowed-users = [ "root" "@wheel" ];
@@ -130,7 +127,7 @@ in
         # Fallback to local builds after remote builders are unavailable.
         # Setting this too low on a slow network may cause remote builders
         # to be discarded before a connection can be established.
-        connect-timeout = 5;
+        max-connect-timeout = 5;
 
         # If we haven't received data for >= 20s, retry the download
         stalled-download-timeout = 20;
@@ -150,11 +147,6 @@ in
           "auto-allocate-uids" # allow nix to automatically pick UIDs, rather than creating nixbld* user accounts
           "cgroups" # allow nix to execute builds inside cgroups
         ];
-
-        # Ensures that the result of Nix expressions is fully determined by
-        # explicitly declared inputs, and not influenced by external state.
-        # In other words, fully stateless evaluation by Nix at all times.
-        pure-eval = false; # pain
 
         # Don't warn me that my git tree is dirty, I know.
         warn-dirty = false;

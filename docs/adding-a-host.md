@@ -18,10 +18,6 @@ mkdir -p hosts/<hostname>/modules
     ./fs.nix
     ./modules
   ];
-
-  config = {
-    system.stateVersion = "25.05";
-  };
 }
 ```
 
@@ -45,62 +41,48 @@ If using **manual filesystem config**, create `hosts/<hostname>/fs.nix` with you
 At minimum, create a `default.nix` that imports your host-specific option files
 (`device.nix`, `profiles.nix`, `usrEnv.nix`, and `system.nix` if needed). These
 set the `config.custom.*` options; see the existing hosts and `modules/options/`
-for the full option tree.
+for the full option tree. Pick the window manager with
+`custom.usrEnv.programs.<hyprland|niri>.enable = true`.
 
 Common values are already defaults, so only set what differs:
 
 - every host: UEFI grub boot, `/tmp` on disk, and btrfs/vfat/ntfs/exfat support
-  (`modules/options/system/module.nix`);
-- `graphical` role: virtualisation (qemu + docker) and Tor
-  (`modules/roles/graphical.nix`).
+  (`modules/options/system/`);
+- `graphical` role: video, sound, bluetooth, k8s tooling and Tor
+  (`modules/roles/graphical.nix`); docker and qemu are per-host opt-ins.
 
 A graphical desktop that matches these (e.g. `amadeus`) needs no `system.nix`
 at all.
 
 ## Step 5: Register the host in `hosts/default.nix`
 
-Add one row to the `hosts` data table:
+Add one row to the `hosts` data table, overriding only what differs from the
+defaults (`graphical` role, `desktop` home aspect, no features, `x86_64-linux`):
 
 ```nix
-<hostname> = {
-  roles = [ "graphical" ];                   # or [ "headless" "server" ] for servers
-  home = [ "<hostname>" ];                   # per-user home-manager aspect (see step 6)
-  features = [ ];                            # opt-in multi-class aspects: "ssh", "gaming"
-  system = "x86_64-linux";
-};
+<hostname> = { };                            # or e.g. { features = [ "ssh" "gaming" ]; }
 ```
 
-The host is assembled by `mkModulesFor` from the registry: nixos tree aspects
-(base/system/hardware/nix/virt/profiles) + role aspects + feature aspects
-(`registry.nixos.<name> or { }` for each entry in `features`) + sops-nix +
-home-manager
-+ your per-host home aspects — so no `mkNixosSystem` block is needed here.
-Enable the `workstation` profile (browsers, terminals, media, firejail locking,
-etc.) via `custom.profiles.workstation.enable = true` in
+Servers set `roles = [ "headless" "server" ]` and their own `home`. Enable the
+`workstation` profile (browsers, terminals, media, firejail) via
+`custom.profiles.workstation.enable = true` in
 `hosts/<hostname>/modules/profiles.nix` if the host is a desktop.
 
-## Step 6: Add a per-user home-manager aspect
+## Step 6: Home-manager deltas (only if the host differs)
 
-Create `modules/home/users/<hostname>.nix`, composing the shared aspects by
-name (select on `Config` args — see existing users for the wiring):
+Create `modules/home/users/<hostname>.nix` and select it with
+`home = [ "<hostname>" ]` in the host's row:
 
 ```nix
 { self, ... }: {
   flake.modules.homeManager.<hostname> = {
     imports = [
-      self.modules.homeManager.base
-      self.modules.homeManager.cli
-      # add gui/themes/misc for graphical hosts
+      self.modules.homeManager.desktop   # or base + cli for servers
     ];
+    # host-specific settings here
   };
 }
 ```
-
-then select it via the `home = [ "<hostname>" ]` field in the host's data-table
-row. Shared aspects are defined in `modules/home.nix` under
-`flake.modules.homeManager` (`base`, `cli`, `gui`, `themes`, `misc`); per-user
-aspects live in `modules/home/users/`. Headless/servers typically only compose
-`base` and `cli`.
 
 ## Step 7: Set up secrets (optional)
 

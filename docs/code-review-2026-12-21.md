@@ -136,7 +136,7 @@ Purged as listed, except: `nftables.enable` kept (deferred firewall work, P2.2),
 - **Phase 1 (quick wins)** — ✅ COMPLETE 2026-12-21 (§3 all items resolved; sing-box deferred by owner; committed + pushed).
 - **Phase 2 (security posture)** — IN PROGRESS 2026-12-21; see §9.
 - **Phase 3 (dead code purge)** — ✅ COMPLETE 2026-12-21 (5 commits; see §5 for the syncthing exception + kept-for-P4 items).
-- **Phase 4 (structural)**: §6 items 2-8 (item 9 partially done: lorian trimmed in Phase 1; graphical-role virt defaults remain for Phase 2).
+- **Phase 4 (structural)** — ✅ 2026-12-22: §6 items 2-5, 8 and 10-12 (item 7 was covered by Phase 3). Item 6 (ssh) skipped by the owner. The ZFS kernel conflict in §4 is untouched until the owner has checked cipher. Deviations: `custom.usrEnv.desktop` was removed rather than wired up (brau1589 runs two WMs); hosts default to the `desktop` home aspect instead of one named after the host; `nyxexprs` has no nixpkgs input to follow.
 - **Phase 5 (tooling/docs)**: CI additions + doc pass.
 
 ---
