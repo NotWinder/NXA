@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf;
 in
 {
-  config = mkIf osConfig.custom.programs.hyprland.enable {
+  config = mkIf osConfig.custom.usrEnv.programs.hyprland.enable {
     wayland.windowManager.hyprland.extraConfig = ''
       # Shift modifier for the binds below. Hyprland has no built-in MODSHIFT
       # and $MOD lives in the settings-generated config, so define it here

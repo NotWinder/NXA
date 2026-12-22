@@ -42,14 +42,6 @@ in
       '';
     };
 
-    screenlock = mkOption {
-      type = enum [ "none" "hyprlock" ];
-      default = "none";
-      description = ''
-        The Screenlocker to be Installed.
-      '';
-    };
-
     terminals = mkOption {
       type = listOf (enum [ "none" "alacritty" "foot" "ghostty" "kitty" "wezterm" ]);
       default = [ "none" ];

@@ -7,7 +7,7 @@ in
   # home-manager module tree during the dendritic migration, Phase 3a), because
   # homeManager-class aspects must not declare NixOS options. The NixOS-side
   # wms configuration that reacts to these lives in the system tree instead.
-  options.custom.programs = {
+  options.custom.usrEnv.programs = {
     niri = {
       enable = mkEnableOption "Enable Niri as a window manager";
     };
@@ -18,10 +18,6 @@ in
 
     hyprlock = {
       enable = mkEnableOption "Hyprlock, screen locker for Hyprland";
-    };
-
-    hyprpaper = {
-      enable = mkEnableOption "Hyprpaper wallpaper manager";
     };
 
     dms = {

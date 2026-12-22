@@ -14,7 +14,7 @@ in
   imports = filter (hasSuffix ".nix") (
     map toString (filter (p: p != ./default.nix) (listFilesRecursive ./config))
   );
-  config = mkIf osConfig.custom.programs.hyprland.enable {
+  config = mkIf osConfig.custom.usrEnv.programs.hyprland.enable {
     home.packages = with pkgs; [
       hyprpolkitagent
       grim

@@ -2,15 +2,15 @@
   # DankMaterialShell compositor integration. The shell itself (packages and
   # the dms user service) comes from the NixOS side in
   # modules/system/display/wayland/dms.nix; this aspect only adds binds and
-  # layer rules, and is inert unless custom.programs.dms.enable is set.
+  # layer rules, and is inert unless custom.usrEnv.programs.dms.enable is set.
   flake.modules.homeManager.dankMaterial = { config, lib, osConfig, pkgs, ... }:
     let
       inherit (lib) mkIf mkForce;
 
-      dms = osConfig.custom.programs.dms.enable;
+      dms = osConfig.custom.usrEnv.programs.dms.enable;
     in
     {
-      programs.niri = mkIf (osConfig.custom.programs.niri.enable && dms) {
+      programs.niri = mkIf (osConfig.custom.usrEnv.programs.niri.enable && dms) {
         settings = {
           layer-rules = [
             {
@@ -40,7 +40,7 @@
       # the DMS-generated files last so they override. optional=true keeps niri
       # starting before DMS has written them.
       xdg.configFile = lib.mkMerge [
-        (mkIf (osConfig.custom.programs.niri.enable && dms) {
+        (mkIf (osConfig.custom.usrEnv.programs.niri.enable && dms) {
           niri-config.target = mkForce "niri/hm.kdl";
           niri-config-dms = {
             target = "niri/config.kdl";
@@ -102,7 +102,7 @@
         }
       );
 
-      wayland.windowManager.hyprland = mkIf (osConfig.custom.programs.hyprland.enable && dms) {
+      wayland.windowManager.hyprland = mkIf (osConfig.custom.usrEnv.programs.hyprland.enable && dms) {
         settings = {
           # Hyprland's systemd integration is off here, so graphical-session.target
           # may never activate; start the dms unit explicitly.

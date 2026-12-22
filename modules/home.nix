@@ -60,7 +60,7 @@
     };
 
     # Per-WM aspects (Phase 5 item 4): one named aspect per window manager,
-    # each internally gated on `osConfig.custom.programs.<wm>.enable`. They
+    # each internally gated on `osConfig.custom.usrEnv.programs.<wm>.enable`. They
     # live outside the gui tree and are composed by name above.
     hyprland = {
       imports = [ ./_lib/home/wms/hyprland ];

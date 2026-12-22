@@ -3,7 +3,7 @@ let
   inherit (lib) mkIf;
 in
 {
-  config = mkIf osConfig.custom.programs.hyprland.enable {
+  config = mkIf osConfig.custom.usrEnv.programs.hyprland.enable {
     wayland.windowManager.hyprland.settings = {
       exec-once = [
         # set cursor for HL itself

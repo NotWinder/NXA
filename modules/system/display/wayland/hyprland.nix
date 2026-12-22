@@ -7,7 +7,7 @@ let
   inherit (lib.modules) mkIf;
 in
 {
-  config = mkIf config.custom.programs.hyprland.enable {
+  config = mkIf config.custom.usrEnv.programs.hyprland.enable {
     services.displayManager.sessionPackages = [ inputs'.hyprland.packages.hyprland ];
     programs.hyprland = {
       enable = true;

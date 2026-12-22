@@ -10,7 +10,7 @@ let
   env = custom.usrEnv;
   prg = env.programs;
 
-  hyprland = config.custom.programs.hyprland.enable;
+  hyprland = config.custom.usrEnv.programs.hyprland.enable;
   ppd = config.services.power-profiles-daemon.enable;
 
   # gamemoded runs the custom scripts from the user service, whose PATH is not

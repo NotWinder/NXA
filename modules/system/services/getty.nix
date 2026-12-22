@@ -11,7 +11,7 @@ let
 in
 {
   services.getty = {
-    greetingLine = "<<< Welcome to ${config.meta.hostname}${revision} >>>";
+    greetingLine = "<<< Welcome to ${config.custom.meta.hostname}${revision} >>>";
     helpLine = mkForce "";
   };
 }

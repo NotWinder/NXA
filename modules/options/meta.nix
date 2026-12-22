@@ -8,10 +8,7 @@ let
   inherit (lib.types) str;
 in
 {
-  # NOTE: config.meta lives outside the config.custom.* convention; moving it
-  # under custom.meta is a P4 item (code review). The dead meta.system and
-  # meta.nodeAddress options were removed in the 2026-12 review (P3).
-  options.meta = {
+  options.custom.meta = {
     hostname = mkOption {
       type = str;
       default = config.networking.hostName;

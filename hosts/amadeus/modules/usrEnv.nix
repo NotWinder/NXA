@@ -1,3 +1,3 @@
 {
-  config.custom.programs.hyprland.enable = true;
+  config.custom.usrEnv.programs.hyprland.enable = true;
 }

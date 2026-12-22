@@ -10,7 +10,7 @@
       hyprpaper = inputs'.hyprpaper.packages.default;
     in
     {
-      config = mkIf osConfig.custom.programs.hyprpaper.enable {
+      config = mkIf (builtins.elem "hyprpaper" osConfig.custom.usrEnv.programs.wallpapers) {
         services.hyprpaper = {
           enable = true;
           package = hyprpaper;

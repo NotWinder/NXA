@@ -11,7 +11,7 @@ let
   prg = env.programs;
 in
 {
-  config = mkIf osConfig.custom.programs.niri.enable {
+  config = mkIf osConfig.custom.usrEnv.programs.niri.enable {
     programs.niri.settings = {
       binds = with config.lib.niri.actions; let
         sh = spawn "sh" "-c";

@@ -4,7 +4,7 @@
     ./services
 
     ./brightness.nix
-    ./desktop.nix
     ./home.nix
+    ./users.nix
   ];
 }

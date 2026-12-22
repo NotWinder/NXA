@@ -4,21 +4,13 @@
 }:
 let
   inherit (lib.options) mkOption;
-  inherit (lib.types) bool enum;
+  inherit (lib.types) bool;
 
   cfg = config.custom.usrEnv;
   sys = config.custom.system;
 in
 {
   options.custom.usrEnv = {
-    desktop = mkOption {
-      type = enum [ "none" "Hyprland" "niri" "plasma" ];
-      default = "none";
-      description = ''
-        The desktop environment to be used.
-      '';
-    };
-
     useHomeManager = mkOption {
       type = bool;
       default = true;

@@ -26,7 +26,7 @@ in
   imports = [
     inputs.niri.nixosModules.niri
   ];
-  config = mkIf config.custom.programs.niri.enable {
+  config = mkIf config.custom.usrEnv.programs.niri.enable {
     nixpkgs.overlays = [
       (final: _prev: { libdisplay-info_0_2 = libdisplay-info-0_2; })
       inputs.niri.overlays.niri

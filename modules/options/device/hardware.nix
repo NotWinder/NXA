@@ -112,7 +112,7 @@ in
     {
       assertion = config.custom.device.type != null;
       message = ''
-        ${config.meta.hostname} is missing a device type. Please define it
+        ${config.custom.meta.hostname} is missing a device type. Please define it
         in the appropriate host configuration!
       '';
     }

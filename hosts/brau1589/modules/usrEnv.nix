@@ -1,11 +1,6 @@
 {
   config = {
     custom = {
-      programs = {
-        hyprland.enable = true;
-        niri.enable = true;
-        dms.enable = true;
-      };
       services.greetd = {
         enable = true;
         autoLogin = {
@@ -15,6 +10,9 @@
       };
     };
     custom.usrEnv.programs = {
+      hyprland.enable = true;
+      niri.enable = true;
+      dms.enable = true;
       browsers = [ "librewolf" "zen-beta" ];
       default.browser = "zen-beta";
       cli.adb.enable = true;

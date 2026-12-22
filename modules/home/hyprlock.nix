@@ -10,7 +10,7 @@
       winpaper = inputs'.winpaper.packages;
     in
     {
-      config = mkIf osConfig.custom.programs.hyprlock.enable {
+      config = mkIf osConfig.custom.usrEnv.programs.hyprlock.enable {
         programs.hyprlock = {
           enable = true;
           package = inputs'.hyprlock.packages.default;

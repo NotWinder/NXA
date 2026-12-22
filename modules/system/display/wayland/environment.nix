@@ -40,7 +40,7 @@ in
 {
   config = mkIf sys.video.enable {
     environment.etc."greetd/environments".text = ''
-      ${lib.optionalString config.custom.programs.hyprland.enable "Hyprland"}
+      ${lib.optionalString config.custom.usrEnv.programs.hyprland.enable "Hyprland"}
       fish
       zsh
     '';

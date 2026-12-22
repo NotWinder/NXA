@@ -13,7 +13,7 @@ in
     ./rules.nix
   ];
 
-  config = mkIf osConfig.custom.programs.niri.enable {
+  config = mkIf osConfig.custom.usrEnv.programs.niri.enable {
     home.packages = with pkgs; [
       xwayland-satellite
       gnome-keyring

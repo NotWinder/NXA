@@ -28,11 +28,11 @@
       config = {
         home.packages = [ profile-cycle ];
 
-        programs.niri.settings.binds = mkIf osConfig.custom.programs.niri.enable {
+        programs.niri.settings.binds = mkIf osConfig.custom.usrEnv.programs.niri.enable {
           "Mod+F5".action = config.lib.niri.actions.spawn "profile-cycle";
         };
 
-        wayland.windowManager.hyprland.settings.bind = mkIf osConfig.custom.programs.hyprland.enable [
+        wayland.windowManager.hyprland.settings.bind = mkIf osConfig.custom.usrEnv.programs.hyprland.enable [
           "$MOD, F5, exec, profile-cycle"
         ];
       };

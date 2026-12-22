@@ -16,7 +16,7 @@ in
     inputs.dms.nixosModules.dank-material-shell
   ];
 
-  config = mkIf config.custom.programs.dms.enable {
+  config = mkIf config.custom.usrEnv.programs.dms.enable {
     programs.dank-material-shell = {
       enable = true;
       systemd.enable = true;
