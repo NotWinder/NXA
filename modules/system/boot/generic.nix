@@ -4,7 +4,7 @@
 , ...
 }:
 let
-  inherit (lib) mkDefault mkForce mkOverride mkMerge mkIf optionals;
+  inherit (lib) mkDefault mkOverride mkMerge mkIf optionals;
 
   sys = config.custom.system;
 in
@@ -31,7 +31,7 @@ in
     # they are set unless system.boot.loader != none
     loader = {
       # if set to 0, space needs to be held to get the boot menu to appear
-      timeout = mkForce 2;
+      timeout = mkDefault 2;
 
       # whether to copy the necessary boot files into /boot
       # so that /nix/store is not needed by the boot loader.

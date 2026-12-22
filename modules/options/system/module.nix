@@ -68,7 +68,7 @@ in
     users = mkOption {
       type = listOf str;
       default = [ "winder" ];
-      description = "A list of home-manager users on the system.";
+      description = "The users of the system. Only the main user gets a home-manager configuration.";
     };
 
     homePath = mkOption {

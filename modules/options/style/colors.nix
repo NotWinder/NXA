@@ -10,6 +10,9 @@ let
 
   cfg = config.custom.style;
 
+  paletteNames = map (file: (import (./palettes + "/${file}")).colorscheme.name)
+    (builtins.attrNames (builtins.readDir ./palettes));
+
   hexColorType = mkOptionType {
     name = "hex-color";
     descriptionClass = "noun";
@@ -29,7 +32,7 @@ in
     colorScheme = {
       # "Name Of The Scheme"
       name = mkOption {
-        type = nullOr (enum [ "Catppuccin Mocha" "Tokyonight Storm" "Oxocarbon Dark" ]);
+        type = nullOr (enum paletteNames);
         description = "The colorscheme that should be used globally to theme your system.";
         default = "Catppuccin Mocha";
       };

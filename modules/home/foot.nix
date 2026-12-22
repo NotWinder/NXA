@@ -11,6 +11,13 @@
       inherit (lib) mkIf;
       inherit (osConfig.custom.style.colorScheme) slug colors;
       prg = osConfig.custom.usrEnv.programs;
+
+      # not every palette has its own foot preset
+      presets = ../_lib/home/cipher/gui/terminals/foot/presets;
+      preset =
+        if builtins.pathExists (presets + "/${slug}")
+        then presets + "/${slug}/colors.nix"
+        else presets + "/catppuccin-mocha/colors.nix";
     in
     {
       config = mkIf (elem "foot" prg.terminals) {
@@ -69,7 +76,7 @@
               uri-characters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789-_.,~:;/?#@!$&%*+=\"'()[]";
             };
 
-            colors = import ../_lib/home/cipher/gui/terminals/foot/presets/${slug}/colors.nix { inherit colors; } // { alpha = "0.85"; };
+            colors = import preset { inherit colors; } // { alpha = "0.85"; };
           };
         };
       };

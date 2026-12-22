@@ -17,6 +17,13 @@ let
   homeAspects = env.home.aspects;
 in
 {
+  assertions = [
+    {
+      assertion = env.useHomeManager -> homeAspects != [ ];
+      message = "custom.usrEnv.home.aspects must not be empty while home-manager is enabled";
+    }
+  ];
+
   home-manager = mkIf env.useHomeManager {
     # tell home-manager to be as verbose as possible
     verbose = true;
@@ -37,6 +44,8 @@ in
     # named homeManager-class aspects in the registry, in declared order.
     # Flake closure capture (Phase 3c step 4) now happens in the aspect
     # definitions under `modules/home/`; no `extraSpecialArgs` is needed.
-    users.${sys.mainUser}.imports = map (name: registry.${name}) homeAspects;
+    users.${sys.mainUser}.imports = map
+      (name: registry.${name} or (throw "custom.usrEnv.home.aspects: unknown home-manager aspect '${name}'"))
+      homeAspects;
   };
 }

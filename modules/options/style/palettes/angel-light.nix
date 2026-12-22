@@ -1,7 +1,7 @@
 {
   colorscheme = {
     slug = "angel-light";
-    name = "Angel";
+    name = "Angel Light";
     variant = "light";
     palette = {
       base00 = "#140e10";

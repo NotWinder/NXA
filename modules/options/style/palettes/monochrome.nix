@@ -1,7 +1,7 @@
 {
   colorscheme = {
     slug = "monochrome";
-    name = "monochrome";
+    name = "Monochrome";
     variant = "dark";
     palette = {
       base00 = "#121517"; # Base
