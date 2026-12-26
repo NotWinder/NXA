@@ -61,6 +61,8 @@
       '';
     };
     services.udev.extraRules = ''
+      # The DualShock 4 touchpad trips a libinput tap assertion that aborts niri.
+      ACTION=="add|change", KERNEL=="event*", ATTRS{name}=="*Wireless Controller Touchpad", ENV{LIBINPUT_IGNORE_DEVICE}="1"
       SUBSYSTEM=="power_supply", ATTR{type}=="Mains", RUN+="${config.systemd.package}/bin/systemctl start --no-block ppd-ac-sync.service"
     '';
 
