@@ -9,11 +9,16 @@
 # `steam-run` for the FHS env they wrap NixOS launches in. The latter is
 # already in environment.systemPackages via programs.steam's `cfg.package.run`
 # on this host (gaming feature), so it is deliberately not added again here.
-{ inputs, ... }: {
+{ inputs, pkgs, ... }: {
   imports = [ inputs.anime-games-launcher.nixosModules.anime-games-launcher ];
 
   config.programs.anime-games-launcher = {
     enable = true;
-    anirun.enable = true;
+    anirun = {
+      enable = true;
+      # Upstream's default passes `bundleSteamRun` to anirun, which does not
+      # accept it. Drop this once that is fixed.
+      package = inputs.anime-games-launcher.packages.${pkgs.stdenv.hostPlatform.system}.anirun;
+    };
   };
 }
