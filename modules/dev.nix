@@ -21,8 +21,16 @@
       ];
     };
 
-    checks = lib.mapAttrs (_: host: host.config.system.build.toplevel) (
-      lib.filterAttrs (_: host: host.config.nixpkgs.hostPlatform.system == system) self.nixosConfigurations
-    );
+    checks =
+      let
+        # windscribe.com blocks scripted downloads, so build without it
+        fetchable = host:
+          if host.options.custom ? windscribe
+          then host.extendModules { modules = [{ custom.windscribe.enable = false; }]; }
+          else host;
+      in
+      lib.mapAttrs (_: host: (fetchable host).config.system.build.toplevel) (
+        lib.filterAttrs (_: host: host.config.nixpkgs.hostPlatform.system == system) self.nixosConfigurations
+      );
   };
 }

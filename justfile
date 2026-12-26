@@ -6,6 +6,7 @@ check-all:
 # (`nix flake check --no-build` uses a read-only store, which breaks inputs
 # that read their own source on a fresh store)
 check-eval:
+    nix eval --json .#nixosConfigurations --apply 'builtins.mapAttrs (_: h: h.config.system.build.toplevel.drvPath)'
     nix eval --json .#checks.x86_64-linux --apply 'builtins.mapAttrs (_: c: c.drvPath)'
     nix eval --raw .#devShells.x86_64-linux.default.drvPath
     nix eval --raw .#formatter.x86_64-linux.drvPath

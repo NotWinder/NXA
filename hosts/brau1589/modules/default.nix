@@ -7,5 +7,6 @@
     ./style.nix
     ./system.nix
     ./usrEnv.nix
+    ./windscribe.nix
   ];
 }
