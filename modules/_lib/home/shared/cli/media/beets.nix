@@ -87,6 +87,10 @@ in
       };
     };
 
+    # The activation below replaces this symlink with a real file, which would
+    # otherwise collide with the backup on the next switch.
+    xdg.configFile = mkIf beetsEnabled { "beets/config.yaml".force = true; };
+
     home.activation.beetsMusicbrainzCredentials = mkIf beetsEnabled
       (lib.hm.dag.entryAfter [ "writeBoundary" ] ''
         set -eu
