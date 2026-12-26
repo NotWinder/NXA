@@ -24,7 +24,6 @@
     codex
     inputs'.claude-desktop-nix.packages.default
     chatgpt
-    graphify
 
     # opencode MCP servers
     mcp-server-filesystem
