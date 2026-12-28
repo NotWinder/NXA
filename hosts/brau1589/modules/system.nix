@@ -9,6 +9,9 @@
       # per-host opt-in now, not a graphical-role default (code review P2.3).
       virtualisation.docker.enable = true;
 
+      # Scrub both btrfs filesystems: the system disk and the /data drive.
+      fs.btrfs.scrub.fileSystems = [ "/" "/data" ];
+
       services = {
         jellyfin.enable = true;
         prowlarr.enable = true;
@@ -16,7 +19,10 @@
         # This host keeps its media library under /media (sonarr's root
         # folder is /media/shows) and qBittorrent saves downloads to
         # ~/Downloads; the containers need those paths at the same location
-        # (see docs/media-containers.md).
+        # (see docs/media-containers.md). /media/shows is a bind mount from
+        # /data/home/winder/shows on the second NVMe (see fs.nix), so the
+        # library lives on the roomier drive while the container paths stay
+        # unchanged.
         jellyfin.mounts = [ "/media" ];
         sonarr.mounts = [ "/media" "/home/winder/Downloads" ];
         networking.wireguard.enable = true;
