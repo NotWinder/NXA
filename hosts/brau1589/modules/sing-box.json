@@ -1,0 +1,234 @@
+{
+  "log": {
+    "level": "debug"
+  },
+  "dns": {
+    "servers": [
+      {
+        "type": "https",
+        "tag": "cloudflare",
+        "detour": "proxy",
+        "server": "1.1.1.1",
+        "server_port": 443
+      }
+    ]
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "local-socks",
+      "listen": "127.0.0.1",
+      "listen_port": 10888
+    },
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "sb-tun",
+      "mtu": 1400,
+      "address": "172.19.0.1/30",
+      "auto_route": true,
+      "strict_route": true
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "direct",
+      "tag": "direct"
+    },
+    {
+      "type": "socks",
+      "tag": "proxy",
+      "server": "127.0.0.1",
+      "server_port": 10808
+    }
+  ],
+  "route": {
+    "default_domain_resolver": {
+      "server": "cloudflare"
+    },
+    "auto_detect_interface": true,
+    "rules": [
+      {
+        "port": [
+          53
+        ],
+        "process_name": [
+          "v2ray",
+          "xray",
+          "mihomo-linux-amd64-v1",
+          "mihomo-linux-amd64",
+          "mihomo-linux-arm64",
+          "mihomo-linux-riscv64",
+          "clash",
+          "mihomo",
+          "hysteria",
+          "naive",
+          "naiveproxy",
+          "tuic-client",
+          "tuic",
+          "juicity-client",
+          "juicity",
+          "hysteria-windows-amd64",
+          "hysteria-linux-amd64",
+          "brook_windows_amd64",
+          "brook_linux_amd64",
+          "brook",
+          "overtls-bin",
+          "overtls",
+          "shadowquic",
+          "mieru"
+        ],
+        "action": "hijack-dns"
+      },
+      {
+        "outbound": "direct",
+        "process_name": [
+          "v2ray",
+          "xray",
+          "mihomo-linux-amd64-v1",
+          "mihomo-linux-amd64",
+          "mihomo-linux-arm64",
+          "mihomo-linux-riscv64",
+          "clash",
+          "mihomo",
+          "hysteria",
+          "naive",
+          "naiveproxy",
+          "tuic-client",
+          "tuic",
+          "sing-box-client",
+          "sing-box",
+          "juicity-client",
+          "juicity",
+          "hysteria-windows-amd64",
+          "hysteria-linux-amd64",
+          "brook_windows_amd64",
+          "brook_linux_amd64",
+          "brook",
+          "overtls-bin",
+          "overtls",
+          "shadowquic",
+          "mieru"
+        ]
+      },
+      {
+        "port": [
+          22
+        ],
+        "outbound": "direct"
+      },
+      {
+        "domain": {
+          "_secret": "/run/secrets/sing_box_direct_domain"
+        },
+        "outbound": "direct"
+      },
+      {
+        "rule_set": [
+          "geoip-ir"
+        ],
+        "outbound": "direct"
+      },
+      {
+        "action": "sniff"
+      },
+      {
+        "type": "logical",
+        "mode": "or",
+        "rules": [
+          {
+            "port": [
+              53
+            ]
+          },
+          {
+            "protocol": [
+              "dns"
+            ]
+          }
+        ],
+        "action": "hijack-dns"
+      },
+      {
+        "rule_set": [
+          "geosite-category-ads-all",
+          "geosite-malware",
+          "geosite-phishing",
+          "geosite-cryptominers",
+          "geoip-malware",
+          "geoip-phishing"
+        ],
+        "action": "reject"
+      },
+      {
+        "outbound": "direct",
+        "clash_mode": "Direct"
+      },
+      {
+        "outbound": "proxy",
+        "clash_mode": "Global"
+      },
+      {
+        "action": "resolve",
+        "strategy": "prefer_ipv4"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "geosite-category-ads-all",
+        "type": "remote",
+        "format": "binary",
+        "download_detour": "proxy",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-category-ads-all.srs"
+      },
+      {
+        "tag": "geosite-malware",
+        "type": "remote",
+        "format": "binary",
+        "download_detour": "proxy",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-malware.srs"
+      },
+      {
+        "tag": "geosite-phishing",
+        "type": "remote",
+        "format": "binary",
+        "download_detour": "proxy",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-phishing.srs"
+      },
+      {
+        "tag": "geosite-cryptominers",
+        "type": "remote",
+        "format": "binary",
+        "download_detour": "proxy",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geosite-cryptominers.srs"
+      },
+      {
+        "tag": "geoip-ir",
+        "type": "remote",
+        "format": "binary",
+        "download_detour": "proxy",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-ir.srs"
+      },
+      {
+        "tag": "geoip-malware",
+        "type": "remote",
+        "format": "binary",
+        "download_detour": "proxy",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-malware.srs"
+      },
+      {
+        "tag": "geoip-phishing",
+        "type": "remote",
+        "format": "binary",
+        "download_detour": "proxy",
+        "url": "https://raw.githubusercontent.com/Chocolate4U/Iran-sing-box-rules/rule-set/geoip-phishing.srs"
+      }
+    ],
+    "final": "proxy"
+  },
+  "experimental": {
+    "cache_file": {
+      "enabled": true
+    }
+  }
+}
