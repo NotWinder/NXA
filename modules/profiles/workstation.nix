@@ -28,7 +28,8 @@ in
         };
 
         gui = {
-          libreoffice.enable = true;
+          # Off until cache.nixos.org has it; it takes hours to compile.
+          libreoffice.enable = false;
           obs.enable = mkDefault true;
           zathura.enable = true;
         };
