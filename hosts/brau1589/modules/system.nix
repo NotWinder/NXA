@@ -35,6 +35,10 @@
       boot.kernel = pkgs.linuxPackages_latest;
     };
 
+    environment.systemPackages = [
+      (pkgs.callPackage ../../../pkgs/prism-download-manager { })
+    ];
+
     # Power profiles (performance / balanced / power-saver) via
     # power-profiles-daemon, mapped onto the ROG platform profiles
     # (quiet / balanced / performance). Replaces auto-cpufreq's governor
