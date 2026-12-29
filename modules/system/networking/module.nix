@@ -1,4 +1,5 @@
 { config
+, lib
 , pkgs
 , ...
 }: {
@@ -25,7 +26,7 @@
     # connections, so it was turned off globally. Accepted risk until the
     # sing-box interaction is investigated and the firewall can be re-enabled
     # (see docs/code-review-2026-12-21.md, P0.3).
-    firewall.enable = false;
+    firewall.enable = lib.mkDefault false;
   };
 
   # FortiGate L2TP/IPsec needs IKEv1, which strongswan 6 builds without by default
