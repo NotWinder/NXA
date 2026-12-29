@@ -38,7 +38,6 @@
     claude-code
     codex
     inputs'.claude-desktop-nix.packages.default
-    chatgpt
 
     # opencode MCP servers
     mcp-server-filesystem
