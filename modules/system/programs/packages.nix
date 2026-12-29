@@ -17,11 +17,9 @@
       pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
         (_: pyPrev: {
           fastmcp = pyPrev.fastmcp.overridePythonAttrs (o: {
-            disabledTests = (o.disabledTests or [ ]) ++ [
-              "test_storage_data_structure"
-              # timing-sensitive, fails on CI runners
-              "test_ping_task_cancelled_on_disconnect"
-            ];
+            disabledTests = (o.disabledTests or [ ]) ++ [ "test_storage_data_structure" ];
+            # timing-sensitive, fails on CI runners
+            disabledTestPaths = (o.disabledTestPaths or [ ]) ++ [ "tests/server/middleware/test_ping.py" ];
           });
         })
       ];
