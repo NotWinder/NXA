@@ -22,11 +22,12 @@
       ];
     };
     hostId = builtins.substring 0 8 (builtins.hashString "md5" config.networking.hostName);
-    # Deliberately disabled fleet-wide: the firewall interfered with sing-box
-    # connections, so it was turned off globally. Accepted risk until the
-    # sing-box interaction is investigated and the firewall can be re-enabled
-    # (see docs/code-review-2026-12-21.md, P0.3).
-    firewall.enable = lib.mkDefault false;
+    firewall = {
+      enable = lib.mkDefault true;
+      # containers reaching the host, and the sing-box tunnel
+      trustedInterfaces = [ "sb-tun" ]
+        ++ lib.optionals config.virtualisation.docker.enable [ "docker0" "br-+" ];
+    };
   };
 
   # FortiGate L2TP/IPsec needs IKEv1, which strongswan 6 builds without by default

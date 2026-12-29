@@ -10,6 +10,8 @@ let
 in
 {
   config = mkIf cfg.radarr.enable {
+    networking.firewall.allowedTCPPorts = [ 7878 ];
+
     # The nixpkgs services.radarr module used to create this user; keep it so
     # the existing data under /var/lib/radarr keeps its named owner.
     users.users.radarr = {

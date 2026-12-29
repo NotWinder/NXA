@@ -10,6 +10,8 @@ let
 in
 {
   config = mkIf cfg.sonarr.enable {
+    networking.firewall.allowedTCPPorts = [ 8989 ];
+
     # The nixpkgs services.sonarr module used to create this user; keep it so
     # the existing data under /var/lib/sonarr keeps its named owner.
     users.users.sonarr = {

@@ -10,6 +10,11 @@ let
 in
 {
   config = mkIf cfg.jellyfin.enable {
+    networking.firewall = {
+      allowedTCPPorts = [ 8096 ];
+      allowedUDPPorts = [ 7359 ]; # client discovery
+    };
+
     # The nixpkgs services.jellyfin module used to create this user; keep it
     # so /var/lib/jellyfin keeps its named owner.
     users.users.jellyfin = {

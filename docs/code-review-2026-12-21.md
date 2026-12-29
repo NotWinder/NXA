@@ -22,7 +22,7 @@ passes `osConfig` correctly, and all 15 flake inputs are consumed.
 |---|------|--------|
 | 1 | Plaintext MusicBrainz credentials (`modules/_lib/home/cipher/cli/media/beets.nix:66-67`), active on all 7 graphical hosts via the workstation profile | `[x]` moved to sops (`musicbrainz_user`/`musicbrainz_pass`), merged into the beets config at HM activation; **owner: rotate the password, then `sops secrets/secrets.yaml`** |
 | 2 | Committed yescrypt hash as `initialHashedPassword`, identical on every host (`modules/system/users/user.nix:26`) | `[x]` moved to sops (`main_user_password_hash`, `neededForUsers`), consumed via `hashedPasswordFile`; applied at user creation (mutableUsers=true), existing users unaffected |
-| 3 | Firewall disabled fleet-wide (`modules/system/networking/module.nix:24`); `openFirewall` is a no-op; `nftables.enable` option has no implementation | `[deferred]` disabled deliberately: sing-box interference broke connections. Risk documented in-code; investigate sing-box/firewall interaction later |
+| 3 | Firewall disabled fleet-wide (`modules/system/networking/module.nix:24`); `openFirewall` is a no-op; `nftables.enable` option has no implementation | `[x]` on by default since 2026-12-29 (`trustedInterfaces` covers the sing-box tunnel and Docker); services open their own ports. nftables not implemented |
 | 4 | Single age recipient encrypts all secrets for all hosts; malformed `keys:` structure in `secrets/.sops.yaml` | `[deferred]` keep as-is for now |
 | 5 | `forticlient-ipsec.xml` at repo root with plaintext PSK, untracked only via local `.git/info/exclude` | `[x]` deleted (replaced by vpnc); exclude entry removed |
 | 6 | `_lib/home/ssh.nix`: 363-line dump with duplicated machine entries and inconsistent naming | `[x]` deduplicated (9 identical `comp-*` entries removed) and marked pending review; **owner: prune dead entries from the listed aliases** |
@@ -134,7 +134,7 @@ Purged as listed, except: `nftables.enable` kept (deferred firewall work, P2.2),
 
 - **Phase 0 (P0 security)** — ✅ COMPLETE 2026-12-21 (see status table in §2; committed + pushed).
 - **Phase 1 (quick wins)** — ✅ COMPLETE 2026-12-21 (§3 all items resolved; sing-box deferred by owner; committed + pushed).
-- **Phase 2 (security posture)** — IN PROGRESS 2026-12-21; see §9.
+- **Phase 2 (security posture)** — ✅ 2026-12-29; see §9.
 - **Phase 3 (dead code purge)** — ✅ COMPLETE 2026-12-21 (5 commits; see §5 for the syncthing exception + kept-for-P4 items).
 - **Phase 4 (structural)** — ✅ 2026-12-22: §6 items 2-5, 8 and 10-12 (item 7 was covered by Phase 3). Item 6 (ssh) skipped by the owner. The ZFS kernel conflict in §4 is parked for much later (owner, 2026-12-22); check cipher before touching it. Deviations: `custom.usrEnv.desktop` was removed rather than wired up (brau1589 runs two WMs); hosts default to the `desktop` home aspect instead of one named after the host; `nyxexprs` has no nixpkgs input to follow.
 - **Phase 5 (tooling/docs)** — ✅ 2026-12-22: deadnix + statix in CI (`repeated_keys` disabled, ZFS module excluded from statix), concurrency group, CI calls `just check-eval`, shell tooling removed, `just update`, doc fixes. Skipped: scheduled update job, aarch64 eval (all hosts are x86_64).
@@ -146,7 +146,7 @@ Purged as listed, except: `nftables.enable` kept (deferred firewall work, P2.2),
 | # | Item | Status |
 |---|------|--------|
 | 1 | sshd hardening | `[x]` keys-only on every host: `PasswordAuthentication`/`KbdInteractiveAuthentication` off, `PermitRootLogin = "prohibit-password"`. Required fixing inbound auth first: nothing populated `authorized_keys` (the ssh feature only provisioned the *outbound* keypair), so key-only auth would have locked everyone out. The fleet public key is now a plaintext string in the global sshd module (public keys are not secret; `authorizedKeys.keyFiles` is read at eval time and cannot point at runtime sops paths). The sops `ssh_public_key` secret remains for the outbound keypair copy. ⚠️ nix now owns `~/.ssh/authorized_keys` — hand-added keys on a host are replaced on next switch. |
-| 2 | firewall + nftables | `[deferred]` skipped for now (owner decision 2026-12-21); firewall stays off, rationale documented in `modules/system/networking/module.nix`. |
+| 2 | firewall + nftables | `[x]` firewall on by default (2026-12-29); nftables not implemented. |
 | 3 | graphical-role virt defaults (qemu/docker/kvmgt) | `[x]` qemu + docker mkDefaults dropped from the graphical role (2026-12-21); docker explicitly enabled on cipher + brau1589 (the media-stack hosts); `kvmgt` removed from the opt-in qemu module (Intel-only GVT-g, gone from recent kernels); `oci-containers.backend = "docker"` scoped to docker-enabled hosts. Verified: libvirtd/qemu off everywhere, k8s tooling still on desktops, absent on lorian. |
 | 4 | forticlient feature | `[x]` removed from brau1589's features and `modules/forticlient.nix` deleted (replaced by vpnc). The strongswan overlay + `integrity_test` bits stay — nm-l2tp's L2TP/IPsec needs IKEv1 regardless of FortiGate. |
 | 5 | Minor leftovers (qemu `namespaces = []`/`dynamic_ownership` confirmation, Tor double-gating comment) | `[x]` qemu settings moot (owner confirmed nothing uses qemu; module stays opt-in — revisit if ever re-enabled); Tor double-gating documented in `modules/roles/graphical.nix`. |

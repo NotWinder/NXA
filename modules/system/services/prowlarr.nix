@@ -10,6 +10,8 @@ let
 in
 {
   config = mkIf cfg.prowlarr.enable {
+    networking.firewall.allowedTCPPorts = [ 9696 ];
+
     # Prowlarr runs as a Docker container instead of the nixpkgs service, so
     # the image is the update mechanism: floating tag + pull = "always" means
     # `systemctl restart docker-prowlarr` pulls the current image and recreates
