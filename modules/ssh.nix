@@ -13,6 +13,9 @@ _:
       config = {
         sops = {
           secrets = {
+            # host aliases included by the ssh config
+            "ssh_hosts".owner = "${sys.mainUser}";
+
             # Outbound keypair: the private key is copied to ~/.ssh for
             # connecting to other hosts; the public key copy identifies it.
             # Inbound authorized_keys is managed separately (plaintext public
