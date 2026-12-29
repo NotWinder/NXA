@@ -23,13 +23,21 @@
 
     checks =
       let
-        # windscribe.com blocks scripted downloads, so build without it
-        fetchable = host:
-          if host.options.custom ? windscribe
-          then host.extendModules { modules = [{ custom.windscribe.enable = false; }]; }
-          else host;
+        # leave out what CI cannot build: windscribe.com blocks scripted
+        # downloads, and opencode-desktop exceeds its own build timeout
+        buildable = host: host.extendModules {
+          modules = [
+            ({ lib, options, ... }: {
+              custom = {
+                opencodeDesktop.enable = false;
+              } // lib.optionalAttrs (options.custom ? windscribe) {
+                windscribe.enable = false;
+              };
+            })
+          ];
+        };
       in
-      lib.mapAttrs (_: host: (fetchable host).config.system.build.toplevel) (
+      lib.mapAttrs (_: host: (buildable host).config.system.build.toplevel) (
         lib.filterAttrs (_: host: host.config.nixpkgs.hostPlatform.system == system) self.nixosConfigurations
       );
   };
