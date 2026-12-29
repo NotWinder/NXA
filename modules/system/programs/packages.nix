@@ -6,6 +6,21 @@
       khal = prev.khal.overrideAttrs (o: {
         postFixup = (o.postFixup or "") + "mkdir -p $man";
       });
+
+      # This end-to-end test exits with code 127 in the build sandbox.
+      glab-tui = prev.glab-tui.overrideAttrs (o: {
+        checkFlags = (o.checkFlags or [ ]) ++ [ "--skip=config::test_missing_config_presets" ];
+      });
+
+      # fastmcp's storage snapshot test lacks the new `issuer` field, which
+      # breaks mcp-nixos (NixOS/nixpkgs#607352). Drop once fixed upstream.
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (_: pyPrev: {
+          fastmcp = pyPrev.fastmcp.overridePythonAttrs (o: {
+            disabledTests = (o.disabledTests or [ ]) ++ [ "test_storage_data_structure" ];
+          });
+        })
+      ];
     })
   ];
 
