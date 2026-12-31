@@ -15,18 +15,6 @@ in
       sing-box = {
         enable = mkEnableOption "sing-box service";
         package = mkPackageOption pkgs "sing-box" { };
-
-        user = mkOption {
-          type = types.str;
-          default = "sing-box";
-          description = "User to run the sing-box service as.";
-        };
-
-        group = mkOption {
-          type = types.str;
-          default = "sing-box";
-          description = "Group to run the sing-box service as.";
-        };
       };
 
       # Media containers (modules/system/services/). The per-service
